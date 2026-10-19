@@ -35,6 +35,7 @@ public class PlayerController: NSObject, FlutterPlatformView,
     public func view() -> UIView { return playerView }
 
     private var pipController: AVPictureInPictureController?
+    private var isRestoringFromPiP = false
 
     // We have to store it because AVPlayer does not have exo like configuration
     private var kConfig: PlayerConfiguration?
@@ -579,19 +580,55 @@ extension PlayerController {
 
 // MARK: - PiP Event Listener
 extension PlayerController {
+
     public func pictureInPictureControllerWillStartPictureInPicture(
         _ pictureInPictureController: AVPictureInPictureController
     ) {
-        self.eventHandler.listener.onPiPModeChange(mode: PiPMode.active) { _ in
+        // Reset for each new PiP session
+        isRestoringFromPiP = false
+    }
+
+    public func pictureInPictureControllerDidStartPictureInPicture(
+        _ pictureInPictureController: AVPictureInPictureController
+    ) {
+        eventHandler?.listener.onPiPModeChange(mode: .active) { _ in }
+    }
+
+    public func pictureInPictureController(
+        _ pictureInPictureController: AVPictureInPictureController,
+        restoreUserInterfaceForPictureInPictureStopWithCompletionHandler
+            completionHandler: @escaping (Bool) -> Void
+    ) {
+        guard let handler = eventHandler else {
+            completionHandler(false)
+            return
+        }
+
+        isRestoringFromPiP = true
+
+        handler.listener.onPiPModeChange(mode: .inactive) { _ in
+            completionHandler(true)
         }
     }
 
     public func pictureInPictureControllerDidStopPictureInPicture(
         _ pictureInPictureController: AVPictureInPictureController
     ) {
-        self.eventHandler.listener.onPiPModeChange(mode: PiPMode.inactive) {
-            _ in
-        }
+        let shouldEmitClosed = !isRestoringFromPiP
+
+        isRestoringFromPiP = false
+
+        guard shouldEmitClosed else { return }
+
+        eventHandler?.listener.onPiPModeChange(mode: .closed) { _ in }
+    }
+
+    public func pictureInPictureController(
+        _ pictureInPictureController: AVPictureInPictureController,
+        failedToStartPictureInPictureWithError error: Error
+    ) {
+        isRestoringFromPiP = false
+        print("PiP failed to start: \(error.localizedDescription)")
     }
 }
 
