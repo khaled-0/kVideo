@@ -12,9 +12,6 @@ linter:
     public_member_api_docs: true
 
 formatter:
-  exclude:
-    - "**.g.dart"
-
   trailing_commas: preserve
 
 analyzer:

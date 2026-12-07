@@ -2,7 +2,12 @@ import 'package:pigeon/pigeon.dart';
 
 /// Run the following to generate pigeon
 /// dart run pigeon --input pigeons/pigeon.dart
-/// TODO Don't depend on these directly, remove constructor
+/// dart format lib/gen/pigeon.g.dart
+
+// TODO: Keep Pigeon-generated types out of the public API. Replace exported
+// types such as Media and PlayerConfiguration with hand-written equivalents
+// and convert them to Pigeon types at the platform boundary. Preserve existing
+// public constructors where possible and document any caller-facing changes.
 
 @ConfigurePigeon(
   PigeonOptions(

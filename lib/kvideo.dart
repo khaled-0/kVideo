@@ -1,3 +1,11 @@
+/// Native video playback for Flutter apps on Android and iOS.
+///
+/// Use [PlayerController] to manage playback and [PlayerView] to display video.
+library;
+
+import 'player_controller.dart';
+import 'player_view.dart';
+
 export 'gen/pigeon.g.dart'
     show
         Media,

@@ -15,7 +15,11 @@ PlatformException _createConnectionError(String channelName) {
   );
 }
 
-List<Object?> wrapResponse({Object? result, PlatformException? error, bool empty = false}) {
+List<Object?> wrapResponse({
+  Object? result,
+  PlatformException? error,
+  bool empty = false,
+}) {
   if (empty) {
     return <Object?>[];
   }
@@ -24,20 +28,24 @@ List<Object?> wrapResponse({Object? result, PlatformException? error, bool empty
   }
   return <Object?>[error.code, error.message, error.details];
 }
+
 bool _deepEquals(Object? a, Object? b) {
   if (a is List && b is List) {
     return a.length == b.length &&
-        a.indexed
-        .every(((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]));
+        a.indexed.every(
+          ((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]),
+        );
   }
   if (a is Map && b is Map) {
-    return a.length == b.length && a.entries.every((MapEntry<Object?, Object?> entry) =>
-        (b as Map<Object?, Object?>).containsKey(entry.key) &&
-        _deepEquals(entry.value, b[entry.key]));
+    return a.length == b.length &&
+        a.entries.every(
+          (MapEntry<Object?, Object?> entry) =>
+              (b as Map<Object?, Object?>).containsKey(entry.key) &&
+              _deepEquals(entry.value, b[entry.key]),
+        );
   }
   return a == b;
 }
-
 
 enum PlaybackStatus {
   playing,
@@ -84,16 +92,22 @@ enum IMAStatus {
   thirdQuartile,
   contentPauseRequested,
   contentResumeRequested,
+
   /// iOS Only
   streamLoaded,
+
   /// iOS Only
   streamStarted,
+
   /// Android only
   pauseAdReady,
+
   /// Android only
   skippableStateChanged,
+
   /// Android only
   adProgress,
+
   /// Android only
   adBuffering,
 }
@@ -139,7 +153,8 @@ class VideoTextureData {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static VideoTextureData decode(Object result) {
     result as List<Object?>;
@@ -165,8 +180,7 @@ class VideoTextureData {
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => Object.hashAll(_toList())
-;
+  int get hashCode => Object.hashAll(_toList());
 }
 
 class IMAEventData {
@@ -191,7 +205,8 @@ class IMAEventData {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static IMAEventData decode(Object result) {
     result as List<Object?>;
@@ -216,8 +231,7 @@ class IMAEventData {
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => Object.hashAll(_toList())
-;
+  int get hashCode => Object.hashAll(_toList());
 }
 
 class Media {
@@ -260,7 +274,8 @@ class Media {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static Media decode(Object result) {
     result as List<Object?>;
@@ -288,8 +303,7 @@ class Media {
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => Object.hashAll(_toList())
-;
+  int get hashCode => Object.hashAll(_toList());
 }
 
 class PlayerConfiguration {
@@ -314,7 +328,8 @@ class PlayerConfiguration {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static PlayerConfiguration decode(Object result) {
     result as List<Object?>;
@@ -339,8 +354,7 @@ class PlayerConfiguration {
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => Object.hashAll(_toList())
-;
+  int get hashCode => Object.hashAll(_toList());
 }
 
 class BufferingConfig {
@@ -365,7 +379,8 @@ class BufferingConfig {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static BufferingConfig decode(Object result) {
     result as List<Object?>;
@@ -390,8 +405,7 @@ class BufferingConfig {
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => Object.hashAll(_toList())
-;
+  int get hashCode => Object.hashAll(_toList());
 }
 
 class SeekConfig {
@@ -412,7 +426,8 @@ class SeekConfig {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static SeekConfig decode(Object result) {
     result as List<Object?>;
@@ -436,8 +451,7 @@ class SeekConfig {
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => Object.hashAll(_toList())
-;
+  int get hashCode => Object.hashAll(_toList());
 }
 
 class TrackData {
@@ -478,7 +492,8 @@ class TrackData {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static TrackData decode(Object result) {
     result as List<Object?>;
@@ -507,8 +522,7 @@ class TrackData {
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => Object.hashAll(_toList())
-;
+  int get hashCode => Object.hashAll(_toList());
 }
 
 class DownloadData {
@@ -546,7 +560,8 @@ class DownloadData {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static DownloadData decode(Object result) {
     result as List<Object?>;
@@ -574,8 +589,7 @@ class DownloadData {
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => Object.hashAll(_toList())
-;
+  int get hashCode => Object.hashAll(_toList());
 }
 
 class WidevineInfo {
@@ -612,7 +626,8 @@ class WidevineInfo {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static WidevineInfo decode(Object result) {
     result as List<Object?>;
@@ -640,10 +655,8 @@ class WidevineInfo {
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => Object.hashAll(_toList())
-;
+  int get hashCode => Object.hashAll(_toList());
 }
-
 
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
@@ -652,49 +665,49 @@ class _PigeonCodec extends StandardMessageCodec {
     if (value is int) {
       buffer.putUint8(4);
       buffer.putInt64(value);
-    }    else if (value is PlaybackStatus) {
+    } else if (value is PlaybackStatus) {
       buffer.putUint8(129);
       writeValue(buffer, value.index);
-    }    else if (value is BoxFitMode) {
+    } else if (value is BoxFitMode) {
       buffer.putUint8(130);
       writeValue(buffer, value.index);
-    }    else if (value is PiPMode) {
+    } else if (value is PiPMode) {
       buffer.putUint8(131);
       writeValue(buffer, value.index);
-    }    else if (value is IMAStatus) {
+    } else if (value is IMAStatus) {
       buffer.putUint8(132);
       writeValue(buffer, value.index);
-    }    else if (value is TrackType) {
+    } else if (value is TrackType) {
       buffer.putUint8(133);
       writeValue(buffer, value.index);
-    }    else if (value is DownloadStatus) {
+    } else if (value is DownloadStatus) {
       buffer.putUint8(134);
       writeValue(buffer, value.index);
-    }    else if (value is VideoTextureData) {
+    } else if (value is VideoTextureData) {
       buffer.putUint8(135);
       writeValue(buffer, value.encode());
-    }    else if (value is IMAEventData) {
+    } else if (value is IMAEventData) {
       buffer.putUint8(136);
       writeValue(buffer, value.encode());
-    }    else if (value is Media) {
+    } else if (value is Media) {
       buffer.putUint8(137);
       writeValue(buffer, value.encode());
-    }    else if (value is PlayerConfiguration) {
+    } else if (value is PlayerConfiguration) {
       buffer.putUint8(138);
       writeValue(buffer, value.encode());
-    }    else if (value is BufferingConfig) {
+    } else if (value is BufferingConfig) {
       buffer.putUint8(139);
       writeValue(buffer, value.encode());
-    }    else if (value is SeekConfig) {
+    } else if (value is SeekConfig) {
       buffer.putUint8(140);
       writeValue(buffer, value.encode());
-    }    else if (value is TrackData) {
+    } else if (value is TrackData) {
       buffer.putUint8(141);
       writeValue(buffer, value.encode());
-    }    else if (value is DownloadData) {
+    } else if (value is DownloadData) {
       buffer.putUint8(142);
       writeValue(buffer, value.encode());
-    }    else if (value is WidevineInfo) {
+    } else if (value is WidevineInfo) {
       buffer.putUint8(143);
       writeValue(buffer, value.encode());
     } else {
@@ -705,41 +718,41 @@ class _PigeonCodec extends StandardMessageCodec {
   @override
   Object? readValueOfType(int type, ReadBuffer buffer) {
     switch (type) {
-      case 129: 
+      case 129:
         final int? value = readValue(buffer) as int?;
         return value == null ? null : PlaybackStatus.values[value];
-      case 130: 
+      case 130:
         final int? value = readValue(buffer) as int?;
         return value == null ? null : BoxFitMode.values[value];
-      case 131: 
+      case 131:
         final int? value = readValue(buffer) as int?;
         return value == null ? null : PiPMode.values[value];
-      case 132: 
+      case 132:
         final int? value = readValue(buffer) as int?;
         return value == null ? null : IMAStatus.values[value];
-      case 133: 
+      case 133:
         final int? value = readValue(buffer) as int?;
         return value == null ? null : TrackType.values[value];
-      case 134: 
+      case 134:
         final int? value = readValue(buffer) as int?;
         return value == null ? null : DownloadStatus.values[value];
-      case 135: 
+      case 135:
         return VideoTextureData.decode(readValue(buffer)!);
-      case 136: 
+      case 136:
         return IMAEventData.decode(readValue(buffer)!);
-      case 137: 
+      case 137:
         return Media.decode(readValue(buffer)!);
-      case 138: 
+      case 138:
         return PlayerConfiguration.decode(readValue(buffer)!);
-      case 139: 
+      case 139:
         return BufferingConfig.decode(readValue(buffer)!);
-      case 140: 
+      case 140:
         return SeekConfig.decode(readValue(buffer)!);
-      case 141: 
+      case 141:
         return TrackData.decode(readValue(buffer)!);
-      case 142: 
+      case 142:
         return DownloadData.decode(readValue(buffer)!);
-      case 143: 
+      case 143:
         return WidevineInfo.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
@@ -754,9 +767,13 @@ class PlayerInstance {
   /// Constructor for [PlayerInstance].  The [binaryMessenger] named argument is
   /// available for dependency injection.  If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
-  PlayerInstance({BinaryMessenger? binaryMessenger, String messageChannelSuffix = ''})
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+  PlayerInstance({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) : pigeonVar_binaryMessenger = binaryMessenger,
+       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
+           ? '.$messageChannelSuffix'
+           : '';
   final BinaryMessenger? pigeonVar_binaryMessenger;
 
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
@@ -764,13 +781,17 @@ class PlayerInstance {
   final String pigeonVar_messageChannelSuffix;
 
   Future<void> create(String id) async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerInstance.create$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerInstance.create$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[id],
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id]);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -787,13 +808,17 @@ class PlayerInstance {
   }
 
   Future<void> dispose(String id) async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerInstance.dispose$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerInstance.dispose$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[id],
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id]);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -811,13 +836,17 @@ class PlayerInstance {
 
   /// Android Only
   Future<void> setAutoEnterPiPMode(bool value) async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerInstance.setAutoEnterPiPMode$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerInstance.setAutoEnterPiPMode$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[value],
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[value]);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -838,9 +867,13 @@ class PlayerControllerApi {
   /// Constructor for [PlayerControllerApi].  The [binaryMessenger] named argument is
   /// available for dependency injection.  If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
-  PlayerControllerApi({BinaryMessenger? binaryMessenger, String messageChannelSuffix = ''})
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+  PlayerControllerApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) : pigeonVar_binaryMessenger = binaryMessenger,
+       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
+           ? '.$messageChannelSuffix'
+           : '';
   final BinaryMessenger? pigeonVar_binaryMessenger;
 
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
@@ -848,13 +881,17 @@ class PlayerControllerApi {
   final String pigeonVar_messageChannelSuffix;
 
   Future<void> initialize(PlayerConfiguration? configuration) async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.initialize$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.initialize$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[configuration],
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[configuration]);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -872,12 +909,14 @@ class PlayerControllerApi {
 
   /// Must be called if ViewMode is texture in android. Returns textureId,width,height
   Future<VideoTextureData> initAndroidTextureView() async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.initAndroidTextureView$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.initAndroidTextureView$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
@@ -900,13 +939,17 @@ class PlayerControllerApi {
   }
 
   Future<void> play(Media media) async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.play$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.play$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[media],
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[media]);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -923,12 +966,14 @@ class PlayerControllerApi {
   }
 
   Future<void> stop() async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.stop$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.stop$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
@@ -946,12 +991,14 @@ class PlayerControllerApi {
   }
 
   Future<void> pause() async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.pause$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.pause$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
@@ -969,12 +1016,14 @@ class PlayerControllerApi {
   }
 
   Future<void> resume() async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.resume$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.resume$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
@@ -992,13 +1041,17 @@ class PlayerControllerApi {
   }
 
   Future<void> seekTo(int positionMs) async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.seekTo$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.seekTo$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[positionMs],
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[positionMs]);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -1015,12 +1068,14 @@ class PlayerControllerApi {
   }
 
   Future<void> seekForward() async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.seekForward$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.seekForward$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
@@ -1038,12 +1093,14 @@ class PlayerControllerApi {
   }
 
   Future<void> seekBack() async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.seekBack$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.seekBack$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
@@ -1061,12 +1118,14 @@ class PlayerControllerApi {
   }
 
   Future<void> dispose() async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.dispose$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.dispose$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
@@ -1084,12 +1143,14 @@ class PlayerControllerApi {
   }
 
   Future<void> enterPiPMode() async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.enterPiPMode$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.enterPiPMode$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
@@ -1107,12 +1168,14 @@ class PlayerControllerApi {
   }
 
   Future<int> getProgressSecond() async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.getProgressSecond$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.getProgressSecond$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
@@ -1135,12 +1198,14 @@ class PlayerControllerApi {
   }
 
   Future<List<TrackData>> getTracks() async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.getTracks$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.getTracks$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
@@ -1163,12 +1228,14 @@ class PlayerControllerApi {
   }
 
   Future<PlaybackStatus> getPlaybackStatus() async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.getPlaybackStatus$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.getPlaybackStatus$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
@@ -1191,12 +1258,14 @@ class PlayerControllerApi {
   }
 
   Future<double> getPlaybackSpeed() async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.getPlaybackSpeed$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.getPlaybackSpeed$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
@@ -1219,13 +1288,17 @@ class PlayerControllerApi {
   }
 
   Future<void> setPlaybackSpeed(double speed) async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.setPlaybackSpeed$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.setPlaybackSpeed$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[speed],
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[speed]);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -1242,12 +1315,14 @@ class PlayerControllerApi {
   }
 
   Future<BoxFitMode> getFit() async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.getFit$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.getFit$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
@@ -1270,13 +1345,17 @@ class PlayerControllerApi {
   }
 
   Future<void> setFit(BoxFitMode fit) async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.setFit$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.setFit$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[fit],
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[fit]);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -1293,12 +1372,14 @@ class PlayerControllerApi {
   }
 
   Future<bool> isPlayingIMA() async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.isPlayingIMA$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.isPlayingIMA$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
@@ -1321,12 +1402,14 @@ class PlayerControllerApi {
   }
 
   Future<void> skipIMAAd() async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.skipIMAAd$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.skipIMAAd$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
@@ -1344,13 +1427,17 @@ class PlayerControllerApi {
   }
 
   Future<void> setTrackPreference(TrackData? track) async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.PlayerControllerApi.setTrackPreference$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.setTrackPreference$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[track],
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[track]);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -1391,168 +1478,233 @@ abstract class PlayerEventListener {
 
   void onPiPModeChange(PiPMode mode);
 
-  static void setUp(PlayerEventListener? api, {BinaryMessenger? binaryMessenger, String messageChannelSuffix = '',}) {
-    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+  static void setUp(
+    PlayerEventListener? api, {
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    messageChannelSuffix = messageChannelSuffix.isNotEmpty
+        ? '.$messageChannelSuffix'
+        : '';
     {
-      final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.kvideo.PlayerEventListener.onVideoSizeUpdate$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+      final BasicMessageChannel<Object?>
+      pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.kvideo.PlayerEventListener.onVideoSizeUpdate$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
-          assert(message != null,
-          'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onVideoSizeUpdate was null.');
+          assert(
+            message != null,
+            'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onVideoSizeUpdate was null.',
+          );
           final List<Object?> args = (message as List<Object?>?)!;
           final VideoTextureData? arg_data = (args[0] as VideoTextureData?);
-          assert(arg_data != null,
-              'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onVideoSizeUpdate was null, expected non-null VideoTextureData.');
+          assert(
+            arg_data != null,
+            'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onVideoSizeUpdate was null, expected non-null VideoTextureData.',
+          );
           try {
             api.onVideoSizeUpdate(arg_data!);
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
-      final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.kvideo.PlayerEventListener.onDurationUpdate$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+      final BasicMessageChannel<Object?>
+      pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.kvideo.PlayerEventListener.onDurationUpdate$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
-          assert(message != null,
-          'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onDurationUpdate was null.');
+          assert(
+            message != null,
+            'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onDurationUpdate was null.',
+          );
           final List<Object?> args = (message as List<Object?>?)!;
           final int? arg_second = (args[0] as int?);
-          assert(arg_second != null,
-              'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onDurationUpdate was null, expected non-null int.');
+          assert(
+            arg_second != null,
+            'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onDurationUpdate was null, expected non-null int.',
+          );
           try {
             api.onDurationUpdate(arg_second!);
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
-      final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.kvideo.PlayerEventListener.onProgressUpdate$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+      final BasicMessageChannel<Object?>
+      pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.kvideo.PlayerEventListener.onProgressUpdate$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
-          assert(message != null,
-          'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onProgressUpdate was null.');
+          assert(
+            message != null,
+            'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onProgressUpdate was null.',
+          );
           final List<Object?> args = (message as List<Object?>?)!;
           final int? arg_second = (args[0] as int?);
-          assert(arg_second != null,
-              'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onProgressUpdate was null, expected non-null int.');
+          assert(
+            arg_second != null,
+            'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onProgressUpdate was null, expected non-null int.',
+          );
           try {
             api.onProgressUpdate(arg_second!);
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
-      final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.kvideo.PlayerEventListener.onBufferUpdate$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+      final BasicMessageChannel<Object?>
+      pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.kvideo.PlayerEventListener.onBufferUpdate$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
-          assert(message != null,
-          'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onBufferUpdate was null.');
+          assert(
+            message != null,
+            'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onBufferUpdate was null.',
+          );
           final List<Object?> args = (message as List<Object?>?)!;
           final int? arg_second = (args[0] as int?);
-          assert(arg_second != null,
-              'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onBufferUpdate was null, expected non-null int.');
+          assert(
+            arg_second != null,
+            'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onBufferUpdate was null, expected non-null int.',
+          );
           try {
             api.onBufferUpdate(arg_second!);
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
-      final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.kvideo.PlayerEventListener.onPlaybackUpdate$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+      final BasicMessageChannel<Object?>
+      pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.kvideo.PlayerEventListener.onPlaybackUpdate$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
-          assert(message != null,
-          'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onPlaybackUpdate was null.');
+          assert(
+            message != null,
+            'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onPlaybackUpdate was null.',
+          );
           final List<Object?> args = (message as List<Object?>?)!;
           final PlaybackStatus? arg_status = (args[0] as PlaybackStatus?);
-          assert(arg_status != null,
-              'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onPlaybackUpdate was null, expected non-null PlaybackStatus.');
+          assert(
+            arg_status != null,
+            'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onPlaybackUpdate was null, expected non-null PlaybackStatus.',
+          );
           try {
             api.onPlaybackUpdate(arg_status!);
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
-      final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.kvideo.PlayerEventListener.onPlaybackError$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+      final BasicMessageChannel<Object?>
+      pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.kvideo.PlayerEventListener.onPlaybackError$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
-          assert(message != null,
-          'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onPlaybackError was null.');
+          assert(
+            message != null,
+            'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onPlaybackError was null.',
+          );
           final List<Object?> args = (message as List<Object?>?)!;
           final String? arg_error = (args[0] as String?);
-          assert(arg_error != null,
-              'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onPlaybackError was null, expected non-null String.');
+          assert(
+            arg_error != null,
+            'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onPlaybackError was null, expected non-null String.',
+          );
           try {
             api.onPlaybackError(arg_error!);
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
-      final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.kvideo.PlayerEventListener.onIMAStatusChange$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+      final BasicMessageChannel<Object?>
+      pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.kvideo.PlayerEventListener.onIMAStatusChange$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
-          assert(message != null,
-          'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onIMAStatusChange was null.');
+          assert(
+            message != null,
+            'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onIMAStatusChange was null.',
+          );
           final List<Object?> args = (message as List<Object?>?)!;
           final IMAEventData? arg_data = (args[0] as IMAEventData?);
           try {
@@ -1560,83 +1712,113 @@ abstract class PlayerEventListener {
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
-      final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.kvideo.PlayerEventListener.onTracksLoaded$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+      final BasicMessageChannel<Object?>
+      pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.kvideo.PlayerEventListener.onTracksLoaded$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
-          assert(message != null,
-          'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onTracksLoaded was null.');
+          assert(
+            message != null,
+            'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onTracksLoaded was null.',
+          );
           final List<Object?> args = (message as List<Object?>?)!;
-          final List<TrackData>? arg_tracks = (args[0] as List<Object?>?)?.cast<TrackData>();
-          assert(arg_tracks != null,
-              'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onTracksLoaded was null, expected non-null List<TrackData>.');
+          final List<TrackData>? arg_tracks = (args[0] as List<Object?>?)
+              ?.cast<TrackData>();
+          assert(
+            arg_tracks != null,
+            'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onTracksLoaded was null, expected non-null List<TrackData>.',
+          );
           try {
             api.onTracksLoaded(arg_tracks!);
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
-      final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.kvideo.PlayerEventListener.onPlaybackSpeedUpdate$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+      final BasicMessageChannel<Object?>
+      pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.kvideo.PlayerEventListener.onPlaybackSpeedUpdate$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
-          assert(message != null,
-          'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onPlaybackSpeedUpdate was null.');
+          assert(
+            message != null,
+            'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onPlaybackSpeedUpdate was null.',
+          );
           final List<Object?> args = (message as List<Object?>?)!;
           final double? arg_speed = (args[0] as double?);
-          assert(arg_speed != null,
-              'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onPlaybackSpeedUpdate was null, expected non-null double.');
+          assert(
+            arg_speed != null,
+            'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onPlaybackSpeedUpdate was null, expected non-null double.',
+          );
           try {
             api.onPlaybackSpeedUpdate(arg_speed!);
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
-      final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.kvideo.PlayerEventListener.onPiPModeChange$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+      final BasicMessageChannel<Object?>
+      pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.kvideo.PlayerEventListener.onPiPModeChange$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
-          assert(message != null,
-          'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onPiPModeChange was null.');
+          assert(
+            message != null,
+            'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onPiPModeChange was null.',
+          );
           final List<Object?> args = (message as List<Object?>?)!;
           final PiPMode? arg_mode = (args[0] as PiPMode?);
-          assert(arg_mode != null,
-              'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onPiPModeChange was null, expected non-null PiPMode.');
+          assert(
+            arg_mode != null,
+            'Argument for dev.flutter.pigeon.kvideo.PlayerEventListener.onPiPModeChange was null, expected non-null PiPMode.',
+          );
           try {
             api.onPiPModeChange(arg_mode!);
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
@@ -1648,9 +1830,13 @@ class DownloadManagerApi {
   /// Constructor for [DownloadManagerApi].  The [binaryMessenger] named argument is
   /// available for dependency injection.  If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
-  DownloadManagerApi({BinaryMessenger? binaryMessenger, String messageChannelSuffix = ''})
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+  DownloadManagerApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) : pigeonVar_binaryMessenger = binaryMessenger,
+       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
+           ? '.$messageChannelSuffix'
+           : '';
   final BinaryMessenger? pigeonVar_binaryMessenger;
 
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
@@ -1659,13 +1845,17 @@ class DownloadManagerApi {
 
   /// Returns a download id if task is created
   Future<String?> download(Media media, String? customId) async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.DownloadManagerApi.download$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.DownloadManagerApi.download$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[media, customId],
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[media, customId]);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -1682,13 +1872,17 @@ class DownloadManagerApi {
   }
 
   Future<void> remove(String id) async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.DownloadManagerApi.remove$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.DownloadManagerApi.remove$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[id],
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id]);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -1705,12 +1899,14 @@ class DownloadManagerApi {
   }
 
   Future<void> removeAll() async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.DownloadManagerApi.removeAll$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.DownloadManagerApi.removeAll$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
@@ -1729,13 +1925,17 @@ class DownloadManagerApi {
 
   /// Returns null if download not found
   Future<DownloadData?> getStatusFor(String id) async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.DownloadManagerApi.getStatusFor$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.DownloadManagerApi.getStatusFor$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[id],
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id]);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -1753,12 +1953,14 @@ class DownloadManagerApi {
 
   /// Returns id's for all downloads
   Future<List<String>> getAllDownloads() async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.DownloadManagerApi.getAllDownloads$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.DownloadManagerApi.getAllDownloads$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
@@ -1793,113 +1995,161 @@ abstract class DownloadEventListener {
 
   void onRemoved(String id);
 
-  static void setUp(DownloadEventListener? api, {BinaryMessenger? binaryMessenger, String messageChannelSuffix = '',}) {
-    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+  static void setUp(
+    DownloadEventListener? api, {
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    messageChannelSuffix = messageChannelSuffix.isNotEmpty
+        ? '.$messageChannelSuffix'
+        : '';
     {
-      final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.kvideo.DownloadEventListener.onProgress$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+      final BasicMessageChannel<Object?>
+      pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.kvideo.DownloadEventListener.onProgress$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
-          assert(message != null,
-          'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onProgress was null.');
+          assert(
+            message != null,
+            'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onProgress was null.',
+          );
           final List<Object?> args = (message as List<Object?>?)!;
           final String? arg_id = (args[0] as String?);
-          assert(arg_id != null,
-              'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onProgress was null, expected non-null String.');
+          assert(
+            arg_id != null,
+            'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onProgress was null, expected non-null String.',
+          );
           final int? arg_progress = (args[1] as int?);
-          assert(arg_progress != null,
-              'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onProgress was null, expected non-null int.');
+          assert(
+            arg_progress != null,
+            'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onProgress was null, expected non-null int.',
+          );
           try {
             api.onProgress(arg_id!, arg_progress!);
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
-      final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.kvideo.DownloadEventListener.onCompletion$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+      final BasicMessageChannel<Object?>
+      pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.kvideo.DownloadEventListener.onCompletion$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
-          assert(message != null,
-          'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onCompletion was null.');
+          assert(
+            message != null,
+            'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onCompletion was null.',
+          );
           final List<Object?> args = (message as List<Object?>?)!;
           final String? arg_id = (args[0] as String?);
-          assert(arg_id != null,
-              'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onCompletion was null, expected non-null String.');
+          assert(
+            arg_id != null,
+            'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onCompletion was null, expected non-null String.',
+          );
           final String? arg_location = (args[1] as String?);
-          assert(arg_location != null,
-              'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onCompletion was null, expected non-null String.');
+          assert(
+            arg_location != null,
+            'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onCompletion was null, expected non-null String.',
+          );
           try {
             api.onCompletion(arg_id!, arg_location!);
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
-      final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.kvideo.DownloadEventListener.onError$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+      final BasicMessageChannel<Object?>
+      pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.kvideo.DownloadEventListener.onError$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
-          assert(message != null,
-          'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onError was null.');
+          assert(
+            message != null,
+            'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onError was null.',
+          );
           final List<Object?> args = (message as List<Object?>?)!;
           final String? arg_id = (args[0] as String?);
-          assert(arg_id != null,
-              'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onError was null, expected non-null String.');
+          assert(
+            arg_id != null,
+            'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onError was null, expected non-null String.',
+          );
           final String? arg_error = (args[1] as String?);
-          assert(arg_error != null,
-              'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onError was null, expected non-null String.');
+          assert(
+            arg_error != null,
+            'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onError was null, expected non-null String.',
+          );
           try {
             api.onError(arg_id!, arg_error!);
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
-      final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.kvideo.DownloadEventListener.onRemoved$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+      final BasicMessageChannel<Object?>
+      pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.kvideo.DownloadEventListener.onRemoved$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
-          assert(message != null,
-          'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onRemoved was null.');
+          assert(
+            message != null,
+            'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onRemoved was null.',
+          );
           final List<Object?> args = (message as List<Object?>?)!;
           final String? arg_id = (args[0] as String?);
-          assert(arg_id != null,
-              'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onRemoved was null, expected non-null String.');
+          assert(
+            arg_id != null,
+            'Argument for dev.flutter.pigeon.kvideo.DownloadEventListener.onRemoved was null, expected non-null String.',
+          );
           try {
             api.onRemoved(arg_id!);
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
@@ -1911,9 +2161,13 @@ class DRMInfoApi {
   /// Constructor for [DRMInfoApi].  The [binaryMessenger] named argument is
   /// available for dependency injection.  If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
-  DRMInfoApi({BinaryMessenger? binaryMessenger, String messageChannelSuffix = ''})
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+  DRMInfoApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) : pigeonVar_binaryMessenger = binaryMessenger,
+       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
+           ? '.$messageChannelSuffix'
+           : '';
   final BinaryMessenger? pigeonVar_binaryMessenger;
 
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
@@ -1922,12 +2176,14 @@ class DRMInfoApi {
 
   /// Platform: android
   Future<WidevineInfo> getWidevineInfo() async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.DRMInfoApi.getWidevineInfo$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.DRMInfoApi.getWidevineInfo$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;

@@ -1,5 +1,5 @@
 name: kvideo
-description: "Flutter Video Player"
+description: Native video playback for Flutter apps on Android and iOS, with customizable controls, picture-in-picture, and offline playback.
 version: 0.1.0
 homepage: https://github.com/khaled-0/kVideo
 

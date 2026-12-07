@@ -4,26 +4,43 @@ import 'package:kvideo/player_view.dart';
 
 import 'gen/pigeon.g.dart';
 
-/// Do not initialize this class directly.<br> Use `controller.state`
+/// Observable playback state updated by native player events.
+///
+/// Access it through [PlayerController.state] and listen to the relevant
+/// notifier to update your UI.
 class PlayerState implements PlayerEventListener {
   final PlayerController _controller;
 
+  /// Creates the state for a controller. Use [PlayerController.state] instead.
   PlayerState(this._controller);
 
+  /// The latest playback position, reported in whole seconds.
   final ValueNotifier<Duration> progress = ValueNotifier(Duration.zero);
+
+  /// The latest reported media duration, initially zero.
   final ValueNotifier<Duration> duration = ValueNotifier(Duration.zero);
+
+  /// The latest reported buffered position from the start of the media.
   final ValueNotifier<Duration> buffer = ValueNotifier(Duration.zero);
 
+  /// The current playback error message, or `null` when no error is reported.
   final ValueNotifier<String?> error = ValueNotifier(null);
+
+  /// The latest playback status reported by the native player.
   final ValueNotifier<PlaybackStatus> status = ValueNotifier(
     PlaybackStatus.finished,
   );
 
+  /// The current playback speed multiplier, initially `1.0`.
   final ValueNotifier<double> speed = ValueNotifier(1.0);
+
+  /// The media tracks reported by the native player.
   final ValueNotifier<List<TrackData>> tracks = ValueNotifier([]);
 
+  /// The latest picture-in-picture state.
   final ValueNotifier<PiPMode> pipMode = ValueNotifier(PiPMode.closed);
 
+  /// The latest Google IMA ad event, if any.
   final ValueNotifier<IMAEventData?> ima = ValueNotifier(null);
 
   @override

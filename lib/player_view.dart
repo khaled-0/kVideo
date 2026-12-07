@@ -1,25 +1,33 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 import 'gen/pigeon.g.dart';
 import 'player_controller.dart';
 
+/// How [PlayerView] displays video on Android.
 enum AndroidViewMode {
-  /// Renders Android View Directly. Can be interactive
+  /// Embeds an interactive native Android view.
   hybrid,
 
-  /// AndroidView can't receive any touch/keyboard input
+  /// Displays a Flutter texture without forwarding input to the native view.
   texture,
 }
 
+/// Displays video without adding playback controls.
 class PlayerView extends StatelessWidget {
+  /// The controller that owns the playback session displayed by this view.
   final PlayerController controller;
+
+  /// Gestures available to the native view on iOS and in Android hybrid mode.
   final Set<Factory<OneSequenceGestureRecognizer>> gestureRecognizers;
+
+  /// Hit testing for the native view on iOS and in Android hybrid mode.
   final PlatformViewHitTestBehavior hitTestBehavior;
 
+  /// Creates a view for an initialized [controller].
   const PlayerView(
     this.controller, {
     super.key,
