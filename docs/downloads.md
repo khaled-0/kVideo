@@ -15,7 +15,7 @@ final id = await downloads.download(Media(url: hlsUrl), 'episode-42');
 
 Use a stable custom ID for each item, or pass `null` to generate one. On Android, remove an existing download before reusing its ID. A returned ID does not mean the download is complete. Handle a `null` result, platform errors, and errors reported via `onError` during preparation or transfer.
 
-To restore the offline library, call `getAllDownloads()`. Call `getStatusFor(id)` for each ID in the list.
+To restore the offline library, call `getAllDownloads()`. Call `getStatusFor(id)` for each ID in the list. On Android, preparation errors appear as `DownloadStatus.error` until removed or until the app process exits. Removing an item during preparation cancels its active manifest or license requests.
 
 1. Implement `DownloadEventListener` to receive download updates.
 2. Register one listener per Flutter engine with `DownloadEventListener.setUp(listener)`.

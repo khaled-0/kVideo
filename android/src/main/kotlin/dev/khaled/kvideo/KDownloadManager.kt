@@ -28,6 +28,7 @@ import androidx.media3.exoplayer.offline.DownloadRequest
 import io.flutter.plugin.common.BinaryMessenger
 import java.io.File
 import java.io.IOException
+import java.io.InterruptedIOException
 import java.net.URI
 import java.security.KeyStore
 import java.util.UUID
@@ -43,6 +44,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import okhttp3.Dispatcher
 import okhttp3.Headers
 import okhttp3.OkHttpClient
 import org.json.JSONObject
@@ -122,21 +124,26 @@ class KDownloadManager(
                 val request = if (options.licenseUrl == null) {
                     DownloadRequest.Builder(id, media.url.toUri()).setData(data).build()
                 } else {
-                    prepareWidevineDownload(id, media.url, options, checkNotNull(data)) {
+                    val http = PreparationHttp(options.headers)
+                    preparation.http = http
+                    prepareWidevineDownload(id, media.url, options, checkNotNull(data), http.source) {
                         pending[id] === preparation
                     } ?: return@launch
                 }
                 if (pending[id] === preparation) {
-                    preparation.enqueued = true
                     manager.addDownload(request)
+                    preparation.enqueued = true
                 } else {
                     DownloadManagerUtil.releaseLicense(request)
                 }
             } catch (cause: Exception) {
                 if (pending[id] === preparation) {
-                    pending.remove(id)
-                    listener?.onError(id, cause.localizedMessage ?: "Could not prepare download") {}
+                    val error = cause.localizedMessage ?: "Could not prepare download"
+                    preparation.error = error
+                    listener?.onError(id, error) {}
                 }
+            } finally {
+                preparation.http = null
             }
         }
         return id
@@ -158,15 +165,15 @@ class KDownloadManager(
         val preparation = pending[id] ?: return
         if (!preparation.enqueued) {
             pending.remove(id)
+            preparation.http?.cancel()
             listener?.onRemoved(id) {}
         }
     }
 
     private suspend fun prepareWidevineDownload(
         id: String, url: String, options: OfflineDownloadOptions, data: ByteArray,
-        stillPending: () -> Boolean,
+        source: DataSource.Factory, stillPending: () -> Boolean,
     ): DownloadRequest? {
-        val source = options.dataSource()
         val item = MediaItem.fromUri(url)
         val helper = DownloadHelper.Factory().setDataSourceFactory(source).create(item)
         val (request, format) = try {
@@ -223,7 +230,13 @@ class KDownloadManager(
     override fun getStatusFor(id: String, callback: (Result<DownloadData?>) -> Unit) {
         val download = manager.downloadIndex.getDownload(id)
             ?: return callback(Result.success(pending[id]?.let {
-                DownloadData(id = id, status = DownloadStatus.WAITING, progress = 0, originUri = it.url)
+                DownloadData(
+                    id = id,
+                    status = if (it.error == null) DownloadStatus.WAITING else DownloadStatus.ERROR,
+                    progress = 0,
+                    originUri = it.url,
+                    error = it.error
+                )
             }))
 
         if (download.state == Download.STATE_REMOVING) return callback(Result.success(null))
@@ -278,7 +291,30 @@ class KDownloadManager(
 }
 
 
-private class PendingDownload(val url: String, var enqueued: Boolean = false)
+@UnstableApi
+private class PreparationHttp(headers: Map<String, String>) {
+    @Volatile
+    private var cancelled = false
+    private val client = downloadHttpClient(headers).newBuilder()
+        .dispatcher(Dispatcher())
+        .addInterceptor { chain ->
+            // Media3 can retry after cancellation. Don't let retries start another request.
+            if (cancelled) throw InterruptedIOException("Download preparation cancelled")
+            chain.proceed(chain.request())
+        }.build()
+    val source: DataSource.Factory = OkHttpDataSource.Factory(client)
+
+    fun cancel() {
+        cancelled = true
+        client.dispatcher.cancelAll()
+    }
+}
+
+private class PendingDownload(val url: String) {
+    var enqueued = false
+    var error: String? = null
+    var http: PreparationHttp? = null
+}
 
 @UnstableApi
 private object DownloadManagerUtil {
