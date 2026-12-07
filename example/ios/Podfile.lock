@@ -1,16 +1,35 @@
 PODS:
   - Flutter (1.0.0)
+  - GoogleAds-IMA-iOS-SDK (3.28.10)
+  - integration_test (0.0.1):
+    - Flutter
+  - kvideo (0.0.1):
+    - Flutter
+    - GoogleAds-IMA-iOS-SDK (~> 3.28.10)
 
 DEPENDENCIES:
   - Flutter (from `Flutter`)
+  - integration_test (from `.symlinks/plugins/integration_test/ios`)
+  - kvideo (from `.symlinks/plugins/kvideo/ios`)
+
+SPEC REPOS:
+  trunk:
+    - GoogleAds-IMA-iOS-SDK
 
 EXTERNAL SOURCES:
   Flutter:
     :path: Flutter
+  integration_test:
+    :path: ".symlinks/plugins/integration_test/ios"
+  kvideo:
+    :path: ".symlinks/plugins/kvideo/ios"
 
 SPEC CHECKSUMS:
   Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
+  GoogleAds-IMA-iOS-SDK: 2d7d6e4736a5b29c21e5067fdd75f500144e1dcd
+  integration_test: 252f60fa39af5e17c3aa9899d35d908a0721b573
+  kvideo: 149543e3b5dc28d952276f36f75c7f4a1a323d4c
 
-PODFILE CHECKSUM: 3ba3a73b1b12adcf321a227a745625fe0888cc82
+PODFILE CHECKSUM: ce2a4dd764e1c7aeed6a7cdc5e61d092b6dc6d32
 
 COCOAPODS: 1.16.2
