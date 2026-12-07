@@ -230,7 +230,7 @@ class Media {
     this.imaTagUrl,
   });
 
-  /// The Dash URL of the media (required)
+  /// The media URL (required)
   String url;
 
   /// Widevine License URL if the media is DRM protected
@@ -242,7 +242,7 @@ class Media {
   /// Where to start media from (in seconds)
   int? startFromSecond;
 
-  /// Player headers
+  /// HTTP headers for media requests.
   Map<String, String>? headers;
 
   /// IMA Ads
@@ -529,6 +529,7 @@ class DownloadData {
 
   String? originUri;
 
+  /// Playback URI for a completed download. It is not necessarily a file URL.
   String? localUri;
 
   String? error;
@@ -1656,30 +1657,6 @@ class DownloadManagerApi {
 
   final String pigeonVar_messageChannelSuffix;
 
-  /// ExoPlayer can't use per media headers
-  Future<void> setAndroidDataSourceHeaders(Map<String, String> headers) async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.DownloadManagerApi.setAndroidDataSourceHeaders$pigeonVar_messageChannelSuffix';
-    final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[headers]);
-    final List<Object?>? pigeonVar_replyList =
-        await pigeonVar_sendFuture as List<Object?>?;
-    if (pigeonVar_replyList == null) {
-      throw _createConnectionError(pigeonVar_channelName);
-    } else if (pigeonVar_replyList.length > 1) {
-      throw PlatformException(
-        code: pigeonVar_replyList[0]! as String,
-        message: pigeonVar_replyList[1] as String?,
-        details: pigeonVar_replyList[2],
-      );
-    } else {
-      return;
-    }
-  }
-
   /// Returns a download id if task is created
   Future<String?> download(Media media, String? customId) async {
     final String pigeonVar_channelName = 'dev.flutter.pigeon.kvideo.DownloadManagerApi.download$pigeonVar_messageChannelSuffix';
@@ -1809,6 +1786,7 @@ abstract class DownloadEventListener {
 
   void onProgress(String id, int progress);
 
+  /// [location] is the playback URI, the same as `DownloadData.localUri`.
   void onCompletion(String id, String location);
 
   void onError(String id, String error);

@@ -278,7 +278,7 @@ struct IMAEventData: Hashable {
 
 /// Generated class from Pigeon that represents data sent in messages.
 struct Media: Hashable {
-  /// The Dash URL of the media (required)
+  /// The media URL (required)
   var url: String
   /// Widevine License URL if the media is DRM protected
   var drmLicenseUrl: String? = nil
@@ -286,7 +286,7 @@ struct Media: Hashable {
   var drmCertificate: String? = nil
   /// Where to start media from (in seconds)
   var startFromSecond: Int64? = nil
-  /// Player headers
+  /// HTTP headers for media requests.
   var headers: [String: String]? = nil
   /// IMA Ads
   var imaTagUrl: String? = nil
@@ -477,6 +477,7 @@ struct DownloadData: Hashable {
   var progress: Int64? = nil
   var status: DownloadStatus? = nil
   var originUri: String? = nil
+  /// Playback URI for a completed download. It is not necessarily a file URL.
   var localUri: String? = nil
   var error: String? = nil
 
@@ -1286,8 +1287,6 @@ class PlayerEventListener: PlayerEventListenerProtocol {
 }
 /// Generated protocol from Pigeon that represents a handler of messages from Flutter.
 protocol DownloadManagerApi {
-  /// ExoPlayer can't use per media headers
-  func setAndroidDataSourceHeaders(headers: [String: String]) throws
   /// Returns a download id if task is created
   func download(media: Media, customId: String?) throws -> String?
   func remove(id: String, completion: @escaping (Result<Void, Error>) -> Void)
@@ -1304,22 +1303,6 @@ class DownloadManagerApiSetup {
   /// Sets up an instance of `DownloadManagerApi` to handle messages through the `binaryMessenger`.
   static func setUp(binaryMessenger: FlutterBinaryMessenger, api: DownloadManagerApi?, messageChannelSuffix: String = "") {
     let channelSuffix = messageChannelSuffix.count > 0 ? ".\(messageChannelSuffix)" : ""
-    /// ExoPlayer can't use per media headers
-    let setAndroidDataSourceHeadersChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.kvideo.DownloadManagerApi.setAndroidDataSourceHeaders\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
-    if let api = api {
-      setAndroidDataSourceHeadersChannel.setMessageHandler { message, reply in
-        let args = message as! [Any?]
-        let headersArg = args[0] as! [String: String]
-        do {
-          try api.setAndroidDataSourceHeaders(headers: headersArg)
-          reply(wrapResult(nil))
-        } catch {
-          reply(wrapError(error))
-        }
-      }
-    } else {
-      setAndroidDataSourceHeadersChannel.setMessageHandler(nil)
-    }
     /// Returns a download id if task is created
     let downloadChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.kvideo.DownloadManagerApi.download\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
@@ -1408,6 +1391,7 @@ class DownloadManagerApiSetup {
 /// Generated protocol from Pigeon that represents Flutter messages that can be called from Swift.
 protocol DownloadEventListenerProtocol {
   func onProgress(id idArg: String, progress progressArg: Int64, completion: @escaping (Result<Void, PigeonError>) -> Void)
+  /// [location] is the playback URI, the same as `DownloadData.localUri`.
   func onCompletion(id idArg: String, location locationArg: String, completion: @escaping (Result<Void, PigeonError>) -> Void)
   func onError(id idArg: String, error errorArg: String, completion: @escaping (Result<Void, PigeonError>) -> Void)
   func onRemoved(id idArg: String, completion: @escaping (Result<Void, PigeonError>) -> Void)
@@ -1440,6 +1424,7 @@ class DownloadEventListener: DownloadEventListenerProtocol {
       }
     }
   }
+  /// [location] is the playback URI, the same as `DownloadData.localUri`.
   func onCompletion(id idArg: String, location locationArg: String, completion: @escaping (Result<Void, PigeonError>) -> Void) {
     let channelName: String = "dev.flutter.pigeon.kvideo.DownloadEventListener.onCompletion\(messageChannelSuffix)"
     let channel = FlutterBasicMessageChannel(name: channelName, binaryMessenger: binaryMessenger, codec: codec)

@@ -25,6 +25,7 @@ import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.drm.DefaultDrmSessionManager
+import androidx.media3.exoplayer.drm.DefaultDrmSessionManagerProvider
 import androidx.media3.exoplayer.drm.DummyExoMediaDrm
 import androidx.media3.exoplayer.drm.FrameworkMediaDrm
 import androidx.media3.exoplayer.drm.HttpMediaDrmCallback
@@ -137,6 +138,10 @@ class PlayerController(
 
     override fun play(media: Media) {
         Log.d("PlayerController_play", media.toString())
+        downloadIdFromUri(media.url)?.let { id ->
+            playDownload(id, media.startFromSecond)
+            return
+        }
 
         val headers = media.headers ?: emptyMap()
         val mediaItem = MediaItem.Builder().setUri(media.url).apply {
@@ -196,13 +201,38 @@ class PlayerController(
         }.createMediaSource(mediaItem)
 
         player.setMediaSource(mediaSource)
-        media.startFromSecond?.let {
-            if (it <= 0) return@let
-            player.seekTo(it * 1000)
-        }
+        seekToStart(media.startFromSecond)
 
         player.playWhenReady = true
         player.prepare()
+    }
+
+    private fun playDownload(id: String, startFromSecond: Long?) {
+        val request = KDownloadManager.completedRequest(context, id)
+        val item = request.toMediaItem(MediaItem.Builder().apply {
+            request.keySetId?.let {
+                setDrmConfiguration(
+                    MediaItem.DrmConfiguration.Builder(C.WIDEVINE_UUID)
+                        .setKeySetId(it).build()
+                )
+            }
+        })
+        val cacheFactory = CacheDataSource.Factory().setCache(KDownloadManager.cache(context))
+            .setCacheKeyFactory(downloadCacheKeys(request))
+            .setCacheWriteDataSinkFactory(null)
+        val drmProvider = DefaultDrmSessionManagerProvider().apply {
+            setDrmHttpDataSourceFactory(cacheFactory)
+        }
+        val source = DefaultMediaSourceFactory(cacheFactory)
+            .setDrmSessionManagerProvider(drmProvider).createMediaSource(item)
+        player.setMediaSource(source)
+        seekToStart(startFromSecond)
+        player.playWhenReady = true
+        player.prepare()
+    }
+
+    private fun seekToStart(startFromSecond: Long?) {
+        if (startFromSecond != null && startFromSecond > 0) player.seekTo(startFromSecond * 1000)
     }
 
     override fun stop() {
@@ -406,4 +436,3 @@ class PlayerController(
         }
     }
 }
-
