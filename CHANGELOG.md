@@ -1,3 +1,11 @@
+## 0.1.0
+
+* **Breaking:** `DownloadManagerApi.setAndroidDataSourceHeaders` was removed. Pass per-download headers in `Media.headers` instead.
+* **Breaking:** For Android offline playback, pass the completed download's `localUri` (or the `onCompletion` location) unchanged to `Media.url`. The original stream URL no longer plays from the download cache.
+* Android downloads support authenticated requests and offline Widevine. Download preparation reports failures and can be canceled by removing the download.
+* Fixed Android `getProgressSecond()` to return seconds instead of milliseconds.
+* Revamped the example app into a feature catalog and expanded playback, Picture-in-Picture, and download documentation.
+
 ## 0.0.1
 
 * Initial release.
