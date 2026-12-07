@@ -1,276 +1,278 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:kvideo/gen/pigeon.g.dart';
 import 'package:kvideo/kvideo.dart';
 
-final controller = PlayerController(androidViewMode: AndroidViewMode.texture);
-final downloader = DownloadManagerApi();
+import 'demo_sources.dart';
+import 'downloads_demo.dart';
+import 'playback_demo.dart';
+import 'quick_start.dart';
 
-class EventListener implements DownloadEventListener {
-  @override
-  void onCompletion(String id, String location) {
-    print("Completed: $id $location");
-  }
+void main() => runApp(const ExampleApp());
 
-  @override
-  void onError(String id, String error) {
-    print("Error: $id $error");
-  }
+class ExampleApp extends StatelessWidget {
+  const ExampleApp({super.key});
 
   @override
-  void onProgress(String id, int progress) {
-    print("Progress: $id $progress");
-  }
-
-  @override
-  void onRemoved(String id) {
-    print("Removed: $id");
-  }
+  Widget build(BuildContext context) => MaterialApp(
+    title: 'kVideo Lab',
+    debugShowCheckedModeBanner: false,
+    theme: ThemeData(colorSchemeSeed: const Color(0xff168065)),
+    darkTheme: ThemeData(
+      colorSchemeSeed: const Color(0xff168065),
+      brightness: Brightness.dark,
+    ),
+    home: const _Catalog(),
+  );
 }
 
-final urls = [
-  "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
-  "https://stream.mux.com/3x5wDUHxkd8NkEfspLUK3OpSQEJe3pom.m3u8?redundant_streams=true",
-  "https://storage.googleapis.com/gvabox/media/samples/stock.mp4",
-  "https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4",
-];
-
-final ima =
-    // "https://ads.deeptoplay.com/fc.php?script=rmVideo&zoneid=427&format=vast3";
-    // "https://pubads.g.doubleclick.net/gampad/ads?iu=/21775744923/external/single_ad_samples&sz=640x480&cust_params=sample_ct%3Dlinearvpaid2js&ciu_szs=300x250%2C728x90&gdfp_req=1&output=vast&unviewed_position_start=1&env=vp&correlator=";
-    // "https://pubads.g.doubleclick.net/gampad/ads?iu=/21775744923/external/vmap_skip_ad_samples&sz=640x480&cust_params=sample_ar%3Dmidskiponly&ciu_szs=300x250&gdfp_req=1&ad_rule=1&output=vmap&unviewed_position_start=1&env=vp&cmsid=496&vid=short_onecue&correlator=";
-    "https://pubads.g.doubleclick.net/gampad/ads?iu=/21775744923/external/single_preroll_skippable&sz=640x480&ciu_szs=300x250%2C728x90&gdfp_req=1&output=vast&unviewed_position_start=1&env=vp&correlator=";
-
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-
-  DownloadEventListener.setUp(EventListener());
-
-  controller.state.buffer.addListener(() {
-    print(controller.state.buffer.value.inSeconds);
-  });
-
-  controller.state.pipMode.addListener(() {
-    print("PiPMode ${controller.state.pipMode.value}");
-    if (controller.state.pipMode.value == PiPMode.inactive) {
-      PlayerController.setAutoEnterPiP(true);
-    }
-
-    if (controller.state.pipMode.value == PiPMode.closed) {
-      PlayerController.setAutoEnterPiP(true);
-      controller.play(null);
-    }
-
-    // if (WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
-    //   controller.pause();
-    // }
-  });
-
-  downloader.removeAll();
-
-  // final id = await downloader.download(
-  //   Media(url: urls[1], headers: {"hi": "bro"}),
-  //   null,
-  // );
-  // print(id);
-
-  PlayerController.setAutoEnterPiP(true);
-
-  controller
-      .initialize(configuration: PlayerConfiguration(initializeIMA: true))
-      .then((_) {
-        // controller.play(
-        //   Media(
-        //     url: urls[2],
-        //     subtitles: [
-        //       "https://gist.githubusercontent.com/matibzurovski/d690d5c14acbaa399e7f0829f9d6888e/raw/63578ca30e7430be1fa4942d4d8dd599f78151c7/example.srt",
-        //     ],
-        //   ),
-        // );
-      });
-
-  // runApp(Center(child: PlayerView(controller)));
-  runApp(MaterialApp(home: PlayerScreen(child: PlayerView(controller))));
-}
-
-class PlayerScreen extends StatefulWidget {
-  final Widget child;
-
-  const PlayerScreen({super.key, required this.child});
+class _Catalog extends StatefulWidget {
+  const _Catalog();
 
   @override
-  State<PlayerScreen> createState() => _PlayerScreenState();
+  State<_Catalog> createState() => _CatalogState();
 }
 
-class _PlayerScreenState extends State<PlayerScreen>
-    with WidgetsBindingObserver {
-  Offset _offset = Offset.zero;
-  bool show = true;
+class _CatalogState extends State<_Catalog> {
+  final _android = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+  final _ios = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+  late final OfflineLibrary? _library;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addObserver(this);
+    _library = _android || _ios ? OfflineLibrary() : null;
   }
 
   @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    super.didChangeAppLifecycleState(state);
-    print("didChangeAppLifecycleState $state");
+  void dispose() {
+    _library?.dispose();
+    super.dispose();
   }
+
+  void _open(Widget page) =>
+      Navigator.of(context).push<void>(MaterialPageRoute(builder: (_) => page));
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text("kVideo"),
-        actions: [
-          IconButton(onPressed: controller.dispose, icon: Text("dispose")),
-        ],
-      ),
-      body: GestureDetector(
-        child: Stack(
-          children: [
-            Align(
-              child: ValueListenableBuilder(
-                valueListenable: controller.state.error,
-                builder: (context, value, child) {
-                  return Text(value ?? "");
-                },
-              ),
-            ),
-            FutureBuilder(
-              future: controller.getTracks(),
-              builder: (context, snapshot) {
-                return ListView(
-                  children: [
-                    TextButton(
-                      child: Text("Auto"),
-                      onPressed: () {
-                        controller.setTrackPreference(null);
-                      },
-                    ),
-                    for (final track in snapshot.data ?? <TrackData>[])
-                      TextButton(
-                        child: Text(
-                          "${track.type} ${track.height} ${track.label} ${track.language} ${track.bitrate}",
-                        ),
-                        onPressed: () {
-                          controller.setTrackPreference(track);
-                        },
-                      ),
-                  ],
-                );
-              },
-            ),
+    final theme = Theme.of(context);
+    final supported = _android || _ios;
 
-            Positioned(
-              bottom: 8,
-              right: 40,
-              child: ElevatedButton(
-                onPressed: () {
-                  PlayerController.setAutoEnterPiP(false);
-                  controller.enterPiPMode();
-                },
-                child: Text("PIP"),
-              ),
-            ),
-
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  FilledButton(
-                    onPressed: () {
-                      controller.setFit(BoxFitMode.fill);
-                    },
-                    child: Text("FILL"),
-                  ),
-                  ElevatedButton(
-                    onPressed: () {
-                      setState(() {
-                        show = false;
-                      });
-
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              Hero(tag: "v", child: widget.child),
-                        ),
-                      ).whenComplete(() {
-                        setState(() {
-                          show = true;
-                        });
-                      });
-                    },
-                    child: Text("Hero"),
-                  ),
-
-                  FilledButton(
-                    onPressed: () {
-                      controller.setFit(BoxFitMode.fit);
-                    },
-                    child: Text("FIT"),
-                  ),
-                ],
-              ),
-            ),
-
-            Positioned(
-              bottom: 8,
-              left: 40,
-              child: ElevatedButton(
-                onPressed: () {
-                  controller.play(Media(url: urls[1]));
-                },
-                child: Text("MUX"),
-              ),
-            ),
-
-            Positioned(
-              bottom: 8,
-              left: 120,
-              child: ElevatedButton(
-                onPressed: () {
-                  controller.play(Media(url: urls[2], imaTagUrl: ima));
-                },
-                child: Text("IMA"),
-              ),
-            ),
-            Positioned(
-              top: 8,
-              left: 8,
-              child: ElevatedButton(
-                onPressed: () {
-                  controller.play(Media(url: urls[3], imaTagUrl: ima));
-                },
-                child: Text("IMA"),
-              ),
-            ),
-
-            Positioned(
-              top: _offset.dy,
-              left: _offset.dx,
-              child: SizedBox(
-                height: 200,
-                width: 200,
-                child: Hero(
-                  tag: "v",
-                  child: show ? Center(child: widget.child) : SizedBox(),
-                ),
-              ),
-            ),
-          ],
+    Widget tile(
+      String title,
+      String description,
+      IconData icon,
+      Widget page, {
+      bool androidOnly = false,
+    }) {
+      final enabled = supported && (!androidOnly || _android);
+      return Card(
+        child: ListTile(
+          enabled: enabled,
+          leading: Icon(icon),
+          title: Text(title),
+          subtitle: Text(
+            androidOnly ? '$description · Android only' : description,
+          ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: enabled ? () => _open(page) : null,
         ),
-        onPanUpdate: (details) {
-          setState(() {
-            _offset = Offset(
-              _offset.dx + details.delta.dx,
-              _offset.dy + details.delta.dy,
-            );
-          });
-        },
+      );
+    }
+
+    Widget section(String title) => Padding(
+      padding: const EdgeInsets.fromLTRB(4, 24, 4, 8),
+      child: Text(title, style: theme.textTheme.titleMedium),
+    );
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('kVideo Lab')),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 760),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+              children: [
+                Card(
+                  color: theme.colorScheme.primaryContainer,
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'DEMO CATALOG',
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: theme.colorScheme.onPrimaryContainer,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          'One plugin. Real playback flows.',
+                          style: theme.textTheme.headlineSmall?.copyWith(
+                            color: theme.colorScheme.onPrimaryContainer,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          supported
+                              ? 'Pick a scenario and start playback. The example owns the controls; kVideo owns the native player.'
+                              : 'Run on Android or iOS to try native playback.',
+                          style: TextStyle(
+                            color: theme.colorScheme.onPrimaryContainer,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                section('Playback'),
+                tile(
+                  'Quick start',
+                  'Play a remote MP4 with minimal controls',
+                  Icons.play_circle_outline,
+                  const QuickStart(),
+                ),
+                tile(
+                  'Player controls',
+                  'Timeline, speed, fit and fullscreen',
+                  Icons.tune,
+                  PlaybackDemo(
+                    kind: DemoKind.controls,
+                    title: 'Player controls',
+                    media: Media(url: mp4Sample),
+                  ),
+                ),
+                tile(
+                  'Hybrid rendering',
+                  'Run the same MP4 controls on an Android platform view',
+                  Icons.layers_outlined,
+                  PlaybackDemo(
+                    kind: DemoKind.controls,
+                    title: 'Hybrid rendering',
+                    media: Media(url: mp4Sample),
+                    androidMode: AndroidViewMode.hybrid,
+                  ),
+                  androidOnly: true,
+                ),
+                tile(
+                  'Playlist & previews',
+                  'Resume, auto-advance, captions and seek previews',
+                  Icons.playlist_play,
+                  PlaybackDemo(
+                    kind: DemoKind.playlist,
+                    title: 'Playlist & previews',
+                    media: Media(url: beeSample),
+                  ),
+                ),
+                tile(
+                  'Picture-in-Picture',
+                  'Manual PiP and Android auto-entry',
+                  Icons.picture_in_picture_alt_outlined,
+                  PlaybackDemo(
+                    kind: DemoKind.pip,
+                    title: 'Picture-in-Picture',
+                    media: Media(url: mp4Sample),
+                  ),
+                ),
+                section('Streaming'),
+                tile(
+                  'Adaptive HLS',
+                  'Select audio and video preferences',
+                  Icons.high_quality_outlined,
+                  PlaybackDemo(
+                    kind: DemoKind.adaptive,
+                    title: 'Adaptive HLS',
+                    media: Media(
+                      url: hlsSample,
+                      headers: {'X-Demo-Header': 'kvideo-example'},
+                    ),
+                  ),
+                ),
+                tile(
+                  'Live HLS',
+                  'Watch a live channel without VOD seeking',
+                  Icons.sensors,
+                  PlaybackDemo(
+                    kind: DemoKind.live,
+                    title: 'Live HLS',
+                    media: Media(url: liveSample),
+                  ),
+                ),
+                tile(
+                  'Adaptive DASH',
+                  'Play an MPD manifest and inspect tracks',
+                  Icons.stream,
+                  PlaybackDemo(
+                    kind: DemoKind.adaptive,
+                    title: 'Adaptive DASH',
+                    media: Media(url: dashSample),
+                  ),
+                  androidOnly: true,
+                ),
+                tile(
+                  'Encrypted HLS',
+                  'Play an AES-128 HLS stream',
+                  Icons.enhanced_encryption_outlined,
+                  PlaybackDemo(
+                    kind: DemoKind.adaptive,
+                    title: 'Encrypted HLS',
+                    media: Media(url: aesHlsSample),
+                  ),
+                ),
+                section('DRM, ads & offline'),
+                tile(
+                  _ios ? 'FairPlay' : 'Widevine',
+                  'Configure a test stream and its license server',
+                  Icons.lock_outline,
+                  PlaybackDemo(
+                    kind: DemoKind.drm,
+                    title: _ios ? 'FairPlay' : 'Widevine',
+                    media: _ios
+                        ? Media(
+                            url: fairPlaySample,
+                            drmLicenseUrl: fairPlayLicense,
+                            drmCertificate: fairPlayCertificate,
+                          )
+                        : Media(
+                            url: widevineSample,
+                            drmLicenseUrl: widevineLicense,
+                          ),
+                  ),
+                ),
+                tile(
+                  'IMA pre-roll',
+                  'Native ad UI and ad status events',
+                  Icons.ondemand_video,
+                  PlaybackDemo(
+                    kind: DemoKind.ads,
+                    title: 'IMA pre-roll',
+                    media: Media(url: mp4Sample, imaTagUrl: imaTagSample),
+                  ),
+                ),
+                if (_library case final library?)
+                  tile(
+                    'Offline library',
+                    'Download, restore, play offline and remove',
+                    Icons.download_outlined,
+                    DownloadsDemo(
+                      library: library,
+                      onPlay: (uri, title, {required secureSurface}) => _open(
+                        PlaybackDemo(
+                          kind: DemoKind.offline,
+                          title: title,
+                          media: Media(url: uri),
+                          androidMode: secureSurface
+                              ? AndroidViewMode.hybrid
+                              : AndroidViewMode.texture,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
