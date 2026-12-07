@@ -292,7 +292,7 @@ class PlayerController(
         PiPManager.setListener(pipListener)
     }
 
-    override fun getProgressSecond(): Long = player.currentPosition
+    override fun getProgressSecond(): Long = player.currentPosition / 1000
 
     override fun getTracks(): List<TrackData> = player.currentTracks.groups.flatMap { group ->
         val trackGroup = group.mediaTrackGroup
