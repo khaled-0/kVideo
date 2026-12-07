@@ -1,3 +1,7 @@
+## Unreleased
+
+* Relicensed kVideo under the MIT License.
+
 ## 0.1.0
 
 * **Breaking:** `DownloadManagerApi.setAndroidDataSourceHeaders` was removed. Pass per-download headers in `Media.headers` instead.

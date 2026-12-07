@@ -75,4 +75,4 @@ See the [demo catalog guide](example/README.md) for the feature walkthroughs. Fo
 
 ## License
 
-[GPL-3.0](LICENSE)
+kVideo is licensed under the [MIT License](LICENSE). Bundled third-party code retains its own license notices, including [VidLoader](ios/VidLoader/LICENSE) and [Reachability](ios/VidLoader/Sources/ExternalFrameworks/Reachability.swift).

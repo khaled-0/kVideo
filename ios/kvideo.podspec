@@ -10,7 +10,7 @@ Pod::Spec.new do |s|
 Flutter Video Player
                        DESC
   s.homepage         = 'https://github.com/khaled-0/kVideo'
-  s.license          = { :file => '../LICENSE' }
+  s.license          = { :type => 'MIT', :file => '../LICENSE' }
   s.author           = { 'Khaled' => 'spkhalad@gmail.com' }
   s.source           = { :path => '.' }
   s.source_files = 'kvideo/Sources/kvideo/**/*', 'VidLoader/**/*'
