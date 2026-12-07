@@ -1,16 +1,12 @@
-# player_example
+# kVideo example
 
-Demonstrates how to use the player plugin.
+Run the [quick start](lib/quick_start.dart) on Android or iOS. The example initializes a controller and plays a public MP4 over HTTPS in `PlayerView`. It shows how to pause and resume playback and display playback errors. It does not require credentials, ads, or media downloads.
 
-## Getting Started
+From this directory:
 
-This project is a starting point for a Flutter application.
+```sh
+flutter pub get
+flutter run -t lib/quick_start.dart
+```
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Tap **Play sample**. When the video starts, tap **Pause**. Tap **Resume** to continue playback. For more integration patterns, see the [playback guide](../docs/playback.md), [streaming guide](../docs/streaming.md), and [offline downloads guide](../docs/downloads.md).
