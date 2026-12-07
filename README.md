@@ -51,7 +51,7 @@ await controller.play(Media(
 | DRM | Widevine (texture mode requests L3) | FairPlay |
 | Google IMA ads | Use hybrid rendering for the native ad overlay | Native ad overlay |
 | Picture-in-Picture | Manual or automatic when the user leaves the app (compatible devices) | Manual (compatible devices) |
-| Offline playback | Media3 cache (use the original media URL) | Downloaded HLS asset (use the local URI) |
+| Offline playback | Media3 cache (use the returned `kvideo-download` URI) | Downloaded HLS asset (use the returned local URI) |
 
 Video and audio codec support depend on the OS and device. kVideo does not support web or desktop. See the feature guides for platform setup and limitations.
 
@@ -62,8 +62,10 @@ Select an Android or iOS target. Run these commands from the root of the clone:
 ```sh
 cd example
 flutter pub get
-flutter run -t lib/quick_start.dart
+flutter run
 ```
+
+See the [demo catalog guide](example/README.md) for the feature walkthroughs. For a minimal player, run `flutter run -t lib/quick_start.dart` instead.
 
 ## License
 
