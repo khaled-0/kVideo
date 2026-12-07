@@ -35,9 +35,6 @@ final urls = [
 ];
 
 final ima =
-    // "https://ads.deeptoplay.com/fc.php?script=rmVideo&zoneid=427&format=vast3";
-    // "https://pubads.g.doubleclick.net/gampad/ads?iu=/21775744923/external/single_ad_samples&sz=640x480&cust_params=sample_ct%3Dlinearvpaid2js&ciu_szs=300x250%2C728x90&gdfp_req=1&output=vast&unviewed_position_start=1&env=vp&correlator=";
-    // "https://pubads.g.doubleclick.net/gampad/ads?iu=/21775744923/external/vmap_skip_ad_samples&sz=640x480&cust_params=sample_ar%3Dmidskiponly&ciu_szs=300x250&gdfp_req=1&ad_rule=1&output=vmap&unviewed_position_start=1&env=vp&cmsid=496&vid=short_onecue&correlator=";
     "https://pubads.g.doubleclick.net/gampad/ads?iu=/21775744923/external/single_preroll_skippable&sz=640x480&ciu_szs=300x250%2C728x90&gdfp_req=1&output=vast&unviewed_position_start=1&env=vp&correlator=";
 
 void main() async {
@@ -78,14 +75,7 @@ void main() async {
   controller
       .initialize(configuration: PlayerConfiguration(initializeIMA: true))
       .then((_) {
-        // controller.play(
-        //   Media(
-        //     url: urls[2],
-        //     subtitles: [
-        //       "https://gist.githubusercontent.com/matibzurovski/d690d5c14acbaa399e7f0829f9d6888e/raw/63578ca30e7430be1fa4942d4d8dd599f78151c7/example.srt",
-        //     ],
-        //   ),
-        // );
+        controller.play(Media(url: urls[0]));
       });
 
   // runApp(Center(child: PlayerView(controller)));
@@ -134,7 +124,7 @@ class _PlayerScreenState extends State<PlayerScreen>
               child: ValueListenableBuilder(
                 valueListenable: controller.state.error,
                 builder: (context, value, child) {
-                  return Text(value ?? "");
+                  return Text(value == null ? "" : "Playback failed");
                 },
               ),
             ),
