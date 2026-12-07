@@ -4,6 +4,12 @@ kVideo is a Flutter video playback plugin for Android and iOS. It uses Media3 / 
 
 [Playback guide](docs/playback.md) · [Streaming, DRM & ads](docs/streaming.md) · [Offline downloads](docs/downloads.md) · [Runnable example](example/README.md) · [Dart API reference](https://pub.dev/documentation/kvideo/latest/)
 
+## Native Picture-in-Picture
+
+**On Android, users can watch video in Picture-in-Picture (PiP) while they browse the same app.** kVideo opens a dedicated PiP activity in a separate Android task. The PiP activity uses the same Media3 player without restarting playback. The Flutter activity stays full size and can show other screens. The PiP window is not a Flutter overlay.
+
+Android also supports automatic PiP for the Flutter activity when the user leaves the app. On iOS, the system can start PiP automatically during eligible fullscreen playback. See the [PiP guide](docs/playback.md#picture-in-picture-pip) for setup instructions and lifecycle events.
+
 ## Quick start
 
 ```sh
@@ -50,7 +56,7 @@ await controller.play(Media(
 | Audio and video preferences | Media3 track selector | AVPlayer media selection and quality limits |
 | DRM | Widevine (texture mode requests L3) | FairPlay |
 | Google IMA ads | Use hybrid rendering for the native ad overlay | Native ad overlay |
-| Picture-in-Picture | Manual or automatic when the user leaves the app (compatible devices) | Manual (compatible devices) |
+| Picture-in-Picture | A dedicated PiP activity lets users browse the app. The Flutter activity can enter PiP automatically on Android 12 and later. | Users can start PiP manually. iOS can start PiP automatically during eligible fullscreen playback. |
 | Offline playback | Media3 cache (use the returned `kvideo-download` URI) | Downloaded HLS asset (use the returned local URI) |
 
 Video and audio codec support depend on the OS and device. kVideo does not support web or desktop. See the feature guides for platform setup and limitations.

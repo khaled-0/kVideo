@@ -46,27 +46,45 @@ To start the next item automatically, wait for a `finished` event for an active 
 
 ## Picture-in-Picture (PiP)
 
-### Android
+### Android: browse the app while PiP plays
 
-Check device support before you offer PiP. For manual entry, call `await controller.enterPiPMode()` during playback. This opens the plugin's PiP activity.
+kVideo opens its native `PiPActivity` in a separate Android task. The PiP activity uses the same Media3 player without restarting playback. The Flutter activity stays full size and can show other routes while the PiP window plays video.
 
-For automatic entry when the user leaves the app, follow the Dart API guidance for Android 12 and later:
+1. Check that the device supports PiP.
+2. If the Flutter activity uses automatic PiP, disable it before you open the dedicated PiP activity.
+3. Call `await controller.enterPiPMode()` during playback.
+
+Keep the controller alive when the fullscreen route closes. For example, let an app-level playback session own the controller. Use these events to manage the app routes and playback:
+
+- `PiPMode.active`: Return to the browsing route.
+- `PiPMode.inactive`: Restore the player route if necessary.
+- `PiPMode.closed`: Decide whether to pause or stop playback.
+
+### Android: enter PiP when the user leaves the app
+
+In this mode, the Flutter activity enters PiP. kVideo does not open the dedicated PiP activity. On Android 12 and later:
 
 1. Set `android:supportsPictureInPicture="true"` on the host Flutter activity.
-2. Call `PlayerController.setAutoEnterPiP(true)`.
-3. Disable automatic entry when the playback flow that enabled it ends.
+2. Call `PlayerController.setAutoEnterPiP(true)` when the playback flow starts.
+3. Call `PlayerController.setAutoEnterPiP(false)` when that flow ends.
 
-`setAutoEnterPiP` applies to the entire app.
+This setting applies to the entire app. kVideo reports `PiPMode.parent` when the Flutter activity enters PiP. Close any dialogs that the PiP window does not need. Hide any playback controls that the PiP window does not need.
 
-### iOS
+### iOS: automatic entry from fullscreen
 
-In the Runner target, enable **Audio, AirPlay, and Picture in Picture** under **Background Modes**. Call `await controller.enterPiPMode()` when the view is mounted and the video is playing. `setAutoEnterPiP` does nothing on iOS.
+iOS can start PiP automatically during [eligible fullscreen playback](https://developer.apple.com/library/archive/documentation/WindowsViews/Conceptual/AdoptingMultitaskingOniPad/QuickStartForPictureInPicture.html) if the device and system settings allow it.
+
+1. In the Runner target, enable **Audio, AirPlay, and Picture in Picture** under **Background Modes**.
+2. Mount `PlayerView` so it fills the app window.
+3. Start playback before the user leaves the app.
+
+To start PiP manually, call `await controller.enterPiPMode()` while the mounted view plays video. `setAutoEnterPiP` does not change PiP behavior on iOS. kVideo does not enable automatic PiP for an inline view.
 
 ### App lifecycle
 
-To reference `PiPMode` by name, import `package:kvideo/gen/pigeon.g.dart` with `show PiPMode`. `kvideo.dart` does not export it.
+Observe `controller.state.pipMode`. To reference `PiPMode` by name, import `package:kvideo/gen/pigeon.g.dart` with `show PiPMode`. `kvideo.dart` does not export it.
 
-Do not pause only because the app becomes hidden while PiP is active. The same rule applies when the Android host activity reports `PiPMode.parent`.
+If Flutter becomes hidden during `PiPMode.active` or `PiPMode.parent`, continue playback. Do not dispose the controller in response to that event.
 
 ## Production patterns
 
