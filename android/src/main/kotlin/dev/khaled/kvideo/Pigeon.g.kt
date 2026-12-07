@@ -264,7 +264,7 @@ data class IMAEventData (
 
 /** Generated class from Pigeon that represents data sent in messages. */
 data class Media (
-  /** The Dash URL of the media (required) */
+  /** The media URL (required) */
   val url: String,
   /** Widevine License URL if the media is DRM protected */
   val drmLicenseUrl: String? = null,
@@ -272,7 +272,7 @@ data class Media (
   val drmCertificate: String? = null,
   /** Where to start media from (in seconds) */
   val startFromSecond: Long? = null,
-  /** Player headers */
+  /** HTTP headers for media requests. */
   val headers: Map<String, String>? = null,
   /** IMA Ads */
   val imaTagUrl: String? = null
@@ -462,6 +462,7 @@ data class DownloadData (
   val progress: Long? = null,
   val status: DownloadStatus? = null,
   val originUri: String? = null,
+  /** Playback URI for a completed download. It is not necessarily a file URL. */
   val localUri: String? = null,
   val error: String? = null
 )
@@ -1329,8 +1330,6 @@ class PlayerEventListener(private val binaryMessenger: BinaryMessenger, private 
 }
 /** Generated interface from Pigeon that represents a handler of messages from Flutter. */
 interface DownloadManagerApi {
-  /** ExoPlayer can't use per media headers */
-  fun setAndroidDataSourceHeaders(headers: Map<String, String>)
   /** Returns a download id if task is created */
   fun download(media: Media, customId: String?): String?
   fun remove(id: String, callback: (Result<Unit>) -> Unit)
@@ -1349,24 +1348,6 @@ interface DownloadManagerApi {
     @JvmOverloads
     fun setUp(binaryMessenger: BinaryMessenger, api: DownloadManagerApi?, messageChannelSuffix: String = "") {
       val separatedMessageChannelSuffix = if (messageChannelSuffix.isNotEmpty()) ".$messageChannelSuffix" else ""
-      run {
-        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.kvideo.DownloadManagerApi.setAndroidDataSourceHeaders$separatedMessageChannelSuffix", codec)
-        if (api != null) {
-          channel.setMessageHandler { message, reply ->
-            val args = message as List<Any?>
-            val headersArg = args[0] as Map<String, String>
-            val wrapped: List<Any?> = try {
-              api.setAndroidDataSourceHeaders(headersArg)
-              listOf(null)
-            } catch (exception: Throwable) {
-              PigeonPigeonUtils.wrapError(exception)
-            }
-            reply.reply(wrapped)
-          }
-        } else {
-          channel.setMessageHandler(null)
-        }
-      }
       run {
         val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.kvideo.DownloadManagerApi.download$separatedMessageChannelSuffix", codec)
         if (api != null) {
@@ -1487,6 +1468,7 @@ class DownloadEventListener(private val binaryMessenger: BinaryMessenger, privat
       } 
     }
   }
+  /** [location] is the playback URI, the same as `DownloadData.localUri`. */
   fun onCompletion(idArg: String, locationArg: String, callback: (Result<Unit>) -> Unit)
 {
     val separatedMessageChannelSuffix = if (messageChannelSuffix.isNotEmpty()) ".$messageChannelSuffix" else ""

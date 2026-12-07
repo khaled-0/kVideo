@@ -160,7 +160,7 @@ abstract class PlayerEventListener {
 }
 
 class Media {
-  /// The Dash URL of the media (required)
+  /// The media URL (required)
   final String url;
 
   /// Widevine License URL if the media is DRM protected
@@ -172,7 +172,7 @@ class Media {
   /// Where to start media from (in seconds)
   final int? startFromSecond;
 
-  /// Player headers
+  /// HTTP headers for media requests.
   final Map<String, String>? headers;
 
   /// IMA Ads
@@ -243,7 +243,7 @@ class DownloadData {
   // The https uri of the media
   String? originUri;
 
-  // The local path. (Same as originUri in android. Exoplayer cache will pick it up)
+  /// Playback URI for a completed download. It is not necessarily a file URL.
   String? localUri;
 
   String? error;
@@ -251,9 +251,6 @@ class DownloadData {
 
 @HostApi()
 abstract class DownloadManagerApi {
-  /// ExoPlayer can't use per media headers
-  void setAndroidDataSourceHeaders(Map<String, String> headers);
-
   /// Returns a download id if task is created
   String? download(Media media, String? customId);
 
@@ -281,6 +278,7 @@ abstract class DownloadEventListener {
   // Progress between 0 to 100
   void onProgress(String id, int progress);
 
+  /// [location] is the playback URI, the same as `DownloadData.localUri`.
   void onCompletion(String id, String location);
 
   void onError(String id, String error);

@@ -46,7 +46,7 @@ Video settings can specify preferences or limits. They do not force an exact ren
 
 Select the source and license settings for the current platform. Pass these values to `Media`. The FairPlay loader does not support custom license headers or a license response wrapped in JSON.
 
-Test your stream and license requests on physical devices that meet your hardware requirements. These APIs do not support offline DRM licenses.
+Test your stream and license requests on physical devices that meet your hardware requirements. For Android offline Widevine, see [Offline downloads](downloads.md#android-offline-widevine). Offline FairPlay is not supported.
 
 ## Google IMA ads
 

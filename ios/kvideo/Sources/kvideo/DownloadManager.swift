@@ -120,8 +120,6 @@ class DownloadManager: NSObject, DownloadManagerApi {
         completion(.success(downloadTasks))
     }
 
-    func setAndroidDataSourceHeaders(headers: [String: String]) throws {}
-
 }
 
 // MARK: - Event Listener

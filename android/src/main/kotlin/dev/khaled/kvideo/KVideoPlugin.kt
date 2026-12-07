@@ -42,6 +42,7 @@ class KVideoPlugin : FlutterPlugin, ActivityAware, PlayerInstance, DRMInfoApi,
     private lateinit var context: Context
     private lateinit var binaryMessenger: BinaryMessenger
     private lateinit var textureRegistry: TextureRegistry
+    private var downloads: KDownloadManager? = null
 
     private var activityPluginBinding: ActivityPluginBinding? = null
 
@@ -62,11 +63,16 @@ class KVideoPlugin : FlutterPlugin, ActivityAware, PlayerInstance, DRMInfoApi,
             )
         )
 
-        DownloadManagerApi.setUp(binaryMessenger, KDownloadManager(context, binaryMessenger))
+        downloads = KDownloadManager(context, binaryMessenger)
+        DownloadManagerApi.setUp(binaryMessenger, downloads)
         DRMInfoApi.setUp(binaryMessenger, this)
     }
 
-    override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {}
+    override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
+        DownloadManagerApi.setUp(binding.binaryMessenger, null)
+        downloads?.detach()
+        downloads = null
+    }
 
     override fun create(id: String) {
         controllers[id]?.dispose()
