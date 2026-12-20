@@ -1,4 +1,7 @@
-## Unreleased
+## 0.1.1
+
+* Added `PlayerController.exitPiPMode()` on Android and iOS. Restoring the Android host activity from automatic PiP is best effort.
+* Added `enterPiPMode(aspectRatio: ...)` for Android 8+ with a default of `16 / 9`. Both platforms reject non-finite ratios and values outside `1 / 2.39` to `2.39`. iOS uses the video's ratio.
 
 * Relicensed kVideo under the MIT License.
 
