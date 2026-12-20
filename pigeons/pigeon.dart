@@ -117,7 +117,9 @@ abstract class PlayerControllerApi {
 
   void dispose();
 
-  void enterPiPMode();
+  void enterPiPMode(double aspectRatio);
+
+  void exitPiPMode();
 
   int getProgressSecond();
 

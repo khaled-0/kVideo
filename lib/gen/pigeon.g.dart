@@ -762,7 +762,7 @@ class _PigeonCodec extends StandardMessageCodec {
 
 /// Run the following to generate pigeon
 /// dart run pigeon --input pigeons/pigeon.dart
-/// TODO Don't depend on these directly, remove constructor
+/// dart format lib/gen/pigeon.g.dart
 class PlayerInstance {
   /// Constructor for [PlayerInstance].  The [binaryMessenger] named argument is
   /// available for dependency injection.  If it is left null, the default
@@ -1142,9 +1142,36 @@ class PlayerControllerApi {
     }
   }
 
-  Future<void> enterPiPMode() async {
+  Future<void> enterPiPMode(double aspectRatio) async {
     final String pigeonVar_channelName =
         'dev.flutter.pigeon.kvideo.PlayerControllerApi.enterPiPMode$pigeonVar_messageChannelSuffix';
+    final BasicMessageChannel<Object?> pigeonVar_channel =
+        BasicMessageChannel<Object?>(
+          pigeonVar_channelName,
+          pigeonChannelCodec,
+          binaryMessenger: pigeonVar_binaryMessenger,
+        );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[aspectRatio],
+    );
+    final List<Object?>? pigeonVar_replyList =
+        await pigeonVar_sendFuture as List<Object?>?;
+    if (pigeonVar_replyList == null) {
+      throw _createConnectionError(pigeonVar_channelName);
+    } else if (pigeonVar_replyList.length > 1) {
+      throw PlatformException(
+        code: pigeonVar_replyList[0]! as String,
+        message: pigeonVar_replyList[1] as String?,
+        details: pigeonVar_replyList[2],
+      );
+    } else {
+      return;
+    }
+  }
+
+  Future<void> exitPiPMode() async {
+    final String pigeonVar_channelName =
+        'dev.flutter.pigeon.kvideo.PlayerControllerApi.exitPiPMode$pigeonVar_messageChannelSuffix';
     final BasicMessageChannel<Object?> pigeonVar_channel =
         BasicMessageChannel<Object?>(
           pigeonVar_channelName,

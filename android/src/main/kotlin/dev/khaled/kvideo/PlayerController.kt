@@ -49,6 +49,7 @@ class PlayerController(
     val suffix: String,
     val binaryMessenger: BinaryMessenger,
     val textureRegistry: TextureRegistry,
+    private val exitParentPiP: () -> Unit,
 ) : PlayerControllerApi, TextureRegistry.SurfaceProducer.Callback {
     val playerView = PlayerView(context).apply {
         useController = false
@@ -282,14 +283,19 @@ class PlayerController(
         if (arrayOf(PiPMode.CLOSED, PiPMode.INACTIVE).contains(mode)) reattachPlayerSurface()
     }
 
-    override fun enterPiPMode() {
-        if (PiPManager.isPiPActive()) return PiPManager.updatePlayer(suffix)
+    override fun enterPiPMode(aspectRatio: Double) {
+        require(aspectRatio in (1.0 / 2.39)..2.39) { "Invalid PiP aspect ratio: $aspectRatio" }
+        if (PiPManager.isPiPActive()) return PiPManager.updatePlayer(suffix, aspectRatio, pipListener)
         val intent = Intent(context, PiPActivity::class.java)
         intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         intent.putExtra("id", suffix)
         context.startActivity(intent)
-        PiPManager.setListener(pipListener)
+        PiPManager.updatePlayer(suffix, aspectRatio, pipListener)
+    }
+
+    override fun exitPiPMode() {
+        if (PiPManager.isPiPActive()) PiPManager.stopPiPActivity() else exitParentPiP()
     }
 
     override fun getProgressSecond(): Long = player.currentPosition / 1000

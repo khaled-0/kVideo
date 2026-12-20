@@ -695,7 +695,7 @@ class PigeonPigeonCodec: FlutterStandardMessageCodec, @unchecked Sendable {
 
 /// Run the following to generate pigeon
 /// dart run pigeon --input pigeons/pigeon.dart
-/// TODO Don't depend on these directly, remove constructor
+/// dart format lib/gen/pigeon.g.dart
 ///
 /// Generated protocol from Pigeon that represents a handler of messages from Flutter.
 protocol PlayerInstance {
@@ -772,7 +772,8 @@ protocol PlayerControllerApi {
   func seekForward() throws
   func seekBack() throws
   func dispose() throws
-  func enterPiPMode() throws
+  func enterPiPMode(aspectRatio: Double) throws
+  func exitPiPMode() throws
   func getProgressSecond() throws -> Int64
   func getTracks() throws -> [TrackData]
   func getPlaybackStatus() throws -> PlaybackStatus
@@ -930,9 +931,11 @@ class PlayerControllerApiSetup {
     }
     let enterPiPModeChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.kvideo.PlayerControllerApi.enterPiPMode\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
-      enterPiPModeChannel.setMessageHandler { _, reply in
+      enterPiPModeChannel.setMessageHandler { message, reply in
+        let args = message as! [Any?]
+        let aspectRatioArg = args[0] as! Double
         do {
-          try api.enterPiPMode()
+          try api.enterPiPMode(aspectRatio: aspectRatioArg)
           reply(wrapResult(nil))
         } catch {
           reply(wrapError(error))
@@ -940,6 +943,19 @@ class PlayerControllerApiSetup {
       }
     } else {
       enterPiPModeChannel.setMessageHandler(nil)
+    }
+    let exitPiPModeChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.kvideo.PlayerControllerApi.exitPiPMode\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
+      exitPiPModeChannel.setMessageHandler { _, reply in
+        do {
+          try api.exitPiPMode()
+          reply(wrapResult(nil))
+        } catch {
+          reply(wrapError(error))
+        }
+      }
+    } else {
+      exitPiPModeChannel.setMessageHandler(nil)
     }
     let getProgressSecondChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.kvideo.PlayerControllerApi.getProgressSecond\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {

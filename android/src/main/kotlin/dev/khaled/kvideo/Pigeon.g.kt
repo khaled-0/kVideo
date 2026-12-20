@@ -694,7 +694,7 @@ private open class PigeonPigeonCodec : StandardMessageCodec() {
 /**
  * Run the following to generate pigeon
  * dart run pigeon --input pigeons/pigeon.dart
- * TODO Don't depend on these directly, remove constructor
+ * dart format lib/gen/pigeon.g.dart
  *
  * Generated interface from Pigeon that represents a handler of messages from Flutter.
  */
@@ -783,7 +783,8 @@ interface PlayerControllerApi {
   fun seekForward()
   fun seekBack()
   fun dispose()
-  fun enterPiPMode()
+  fun enterPiPMode(aspectRatio: Double)
+  fun exitPiPMode()
   fun getProgressSecond(): Long
   fun getTracks(): List<TrackData>
   fun getPlaybackStatus(): PlaybackStatus
@@ -972,9 +973,27 @@ interface PlayerControllerApi {
       run {
         val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.kvideo.PlayerControllerApi.enterPiPMode$separatedMessageChannelSuffix", codec)
         if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val aspectRatioArg = args[0] as Double
+            val wrapped: List<Any?> = try {
+              api.enterPiPMode(aspectRatioArg)
+              listOf(null)
+            } catch (exception: Throwable) {
+              PigeonPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.kvideo.PlayerControllerApi.exitPiPMode$separatedMessageChannelSuffix", codec)
+        if (api != null) {
           channel.setMessageHandler { _, reply ->
             val wrapped: List<Any?> = try {
-              api.enterPiPMode()
+              api.exitPiPMode()
               listOf(null)
             } catch (exception: Throwable) {
               PigeonPigeonUtils.wrapError(exception)

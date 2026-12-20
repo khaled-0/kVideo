@@ -302,11 +302,15 @@ public class PlayerController: NSObject, FlutterPlatformView,
     // MARK: - PiP
     // ---------------------------------------------------------------------
 
-    func enterPiPMode() throws {
+    func enterPiPMode(aspectRatio: Double) throws {
         guard AVPictureInPictureController.isPictureInPictureSupported() else {
             return print("Picture In Picture is unsupported")
         }
         pipController?.startPictureInPicture()
+    }
+
+    func exitPiPMode() {
+        pipController?.stopPictureInPicture()
     }
 
     // ---------------------------------------------------------------------
@@ -316,7 +320,7 @@ public class PlayerController: NSObject, FlutterPlatformView,
     deinit { dispose() }
 
     func dispose() {
-        pipController?.stopPictureInPicture()
+        exitPiPMode()
         pipController = nil
         drmLoaderDelegate = nil
 

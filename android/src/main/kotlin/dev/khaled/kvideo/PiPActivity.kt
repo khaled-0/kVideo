@@ -14,7 +14,9 @@ import android.os.Build
 import android.os.Build.VERSION_CODES
 import android.os.Bundle
 import android.os.IBinder
+import android.util.Rational
 import android.view.WindowManager
+import kotlin.math.roundToInt
 import androidx.activity.ComponentActivity
 import androidx.annotation.OptIn
 import androidx.media3.common.util.Log
@@ -65,24 +67,24 @@ class PiPActivity : ComponentActivity(), ServiceConnection {
             useController = false
             setShowBuffering(PlayerView.SHOW_BUFFERING_ALWAYS)
             resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
-            player = KVideoPlugin.controllers[intent.getStringExtra("id")]!!.player
         }
 
-        if (Build.VERSION.SDK_INT < VERSION_CODES.O) {
-            @Suppress("DEPRECATION") enterPictureInPictureMode()
-        } else {
-            val params = PictureInPictureParams.Builder().setActions(emptyList())
-            enterPictureInPictureMode(params.build())
-        }
-
-        PiPManager.registerPlayerChangeListener { id ->
-            if (id == null) {
-                isParentDestroyed = true
-                return@registerPlayerChangeListener finishAndRemoveTask()
+        PiPManager.registerPlayerChangeListener { id, ratio, parentDestroyed ->
+            isParentDestroyed = parentDestroyed
+            val controller = KVideoPlugin.controllers[id]
+                ?: return@registerPlayerChangeListener finishAndRemoveTask()
+            playerView.player = controller.player
+            if (Build.VERSION.SDK_INT >= VERSION_CODES.O) {
+                // Represent 100/239, 239/100 and 16/9 exactly at the Android boundary.
+                val denominator = 239 * 100 * 9
+                val params = PictureInPictureParams.Builder()
+                    .setAspectRatio(Rational((ratio * denominator).roundToInt(), denominator))
+                    .build()
+                if (isInPictureInPictureMode) setPictureInPictureParams(params)
+                else if (!enterPictureInPictureMode(params)) finishAndRemoveTask()
+            } else if (!isInPictureInPictureMode) {
+                @Suppress("DEPRECATION") enterPictureInPictureMode()
             }
-
-            if (playerView.player == KVideoPlugin.controllers[id]!!.player) return@registerPlayerChangeListener
-            playerView.player = KVideoPlugin.controllers[id]!!.player
         }
     }
 
@@ -164,7 +166,7 @@ class PiPActivity : ComponentActivity(), ServiceConnection {
 }
 
 typealias PiPListener = (mode: PiPMode) -> Unit
-private typealias PiPUpdatePlayerListener = (String?) -> Unit
+private typealias PiPUpdatePlayerListener = (String?, Double, Boolean) -> Unit
 
 object PiPManager {
     private var isActive = false
@@ -172,13 +174,22 @@ object PiPManager {
     private var listener: PiPListener? = null
     private var playerUpdateListener: PiPUpdatePlayerListener? = null
 
-    fun setListener(listener: PiPListener?) {
+    private var playerId: String? = null
+    private var aspectRatio = 16.0 / 9
+    private var parentDestroyed = false
+
+    fun updatePlayer(suffix: String, ratio: Double, listener: PiPListener) {
         this.listener = listener
         isActive = true
+        playerId = suffix
+        aspectRatio = ratio
+        parentDestroyed = false
+        playerUpdateListener?.invoke(suffix, ratio, false)
     }
 
     fun registerPlayerChangeListener(listener: PiPUpdatePlayerListener) {
         playerUpdateListener = listener
+        listener(playerId, aspectRatio, parentDestroyed)
     }
 
     fun notifyPipEnter() {
@@ -188,15 +199,18 @@ object PiPManager {
 
     fun notifyPipExited(shouldResume: Boolean) {
         isActive = false
+        playerUpdateListener = null
+        playerId = null
         listener?.invoke(if (shouldResume) PiPMode.INACTIVE else PiPMode.CLOSED)
+        listener = null
     }
 
     fun isPiPActive(): Boolean = isActive
-    fun updatePlayer(suffix: String) {
-        playerUpdateListener?.invoke(suffix)
+    fun stopPiPActivity(parentDestroyed: Boolean = false) {
+        this.parentDestroyed = parentDestroyed
+        playerId = null
+        playerUpdateListener?.invoke(null, aspectRatio, parentDestroyed)
     }
-
-    fun stopPiPActivity() = playerUpdateListener?.invoke(null)
 }
 
 /**

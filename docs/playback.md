@@ -46,6 +46,10 @@ To start the next item automatically, wait for a `finished` event for an active 
 
 ## Picture-in-Picture (PiP)
 
+Call `await controller.exitPiPMode()` to request a return to the app on Android or iOS. When the Android host activity entered PiP automatically (`PiPMode.parent`), restoration is best effort.
+
+For manual entry, `await controller.enterPiPMode(aspectRatio: 4 / 3)` requests a width-to-height ratio on Android 8+. The default is `16 / 9`. Non-finite values and ratios outside `1 / 2.39` through `2.39` throw `ArgumentError` on both platforms. iOS uses the video's ratio, and older Android versions use the system default.
+
 ### Android: browse the app while PiP plays
 
 kVideo opens its native `PiPActivity` in a separate Android task. The PiP activity uses the same Media3 player without restarting playback. The Flutter activity stays full size and can show other routes while the PiP window plays video.

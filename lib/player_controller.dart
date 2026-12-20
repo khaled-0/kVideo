@@ -108,7 +108,22 @@ class PlayerController {
   Future<void> resume() => _api.resume();
 
   /// Requests native picture-in-picture for the current video.
-  Future<void> enterPiPMode() => _api.enterPiPMode();
+  ///
+  /// Android 8+ uses [aspectRatio] (width / height). iOS uses the video ratio.
+  /// Throws [ArgumentError] outside the inclusive range 1/2.39 to 2.39.
+  Future<void> enterPiPMode({double aspectRatio = 16 / 9}) async {
+    if (!aspectRatio.isFinite || aspectRatio < 1 / 2.39 || aspectRatio > 2.39) {
+      throw ArgumentError.value(
+        aspectRatio,
+        'aspectRatio',
+        'Expected 1/2.39 to 2.39',
+      );
+    }
+    await _api.enterPiPMode(aspectRatio);
+  }
+
+  /// Requests a return from picture-in-picture to the app.
+  Future<void> exitPiPMode() => _api.exitPiPMode();
 
   /// Queries the native player for the playback position in whole seconds.
   Future<Duration> getProgress() =>

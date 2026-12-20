@@ -76,7 +76,14 @@ class KVideoPlugin : FlutterPlugin, ActivityAware, PlayerInstance, DRMInfoApi,
 
     override fun create(id: String) {
         controllers[id]?.dispose()
-        controllers[id] = PlayerController(context, id, binaryMessenger, textureRegistry)
+        controllers[id] = PlayerController(context, id, binaryMessenger, textureRegistry) {
+            val activity = activityPluginBinding?.activity
+            if (Build.VERSION.SDK_INT >= VERSION_CODES.N && activity?.isInPictureInPictureMode == true) {
+                activity.startActivity(Intent(activity, activity.javaClass).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                })
+            }
+        }
     }
 
     override fun dispose(id: String) {
@@ -199,7 +206,7 @@ class KVideoPlugin : FlutterPlugin, ActivityAware, PlayerInstance, DRMInfoApi,
             activity.stopService(serviceIntent)
         }
 
-        if (PiPManager.isPiPActive()) PiPManager.stopPiPActivity()
+        if (PiPManager.isPiPActive()) PiPManager.stopPiPActivity(parentDestroyed = true)
 
         controllers.values.forEach { it.dispose() }
         controllers.clear()
