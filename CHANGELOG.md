@@ -1,3 +1,7 @@
+## 0.1.2
+
+* Fixed Android playback status reporting during transient audio focus loss, such as incoming calls. The player now reports paused while playback is suppressed.
+
 ## 0.1.1
 
 * Added `PlayerController.exitPiPMode()` on Android and iOS. Restoring the Android host activity from automatic PiP is best effort.

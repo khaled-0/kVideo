@@ -333,7 +333,7 @@ class PlayerController(
     override fun getPlaybackStatus(): PlaybackStatus {
         return when (player.playbackState) {
             Player.STATE_BUFFERING -> PlaybackStatus.PREPARING
-            Player.STATE_READY -> if (player.playWhenReady) PlaybackStatus.PLAYING else PlaybackStatus.PAUSED
+            Player.STATE_READY -> if (player.isPlaying) PlaybackStatus.PLAYING else PlaybackStatus.PAUSED
             Player.STATE_IDLE -> if (player.playerError != null) PlaybackStatus.ERROR else PlaybackStatus.FINISHED
             else -> PlaybackStatus.FINISHED // Player.STATE_ENDED
         }
