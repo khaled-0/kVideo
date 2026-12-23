@@ -12,14 +12,41 @@ class DRMLoaderDelegate: NSObject, AVAssetResourceLoaderDelegate {
     var certificate: String
     var licenseURL: URL
 
-    init(certificate: String, license: URL) {
+    private let headers: [String: String]
+
+    init(certificate: String, license: URL, headers: [String: String] = [:]) {
+        self.headers = headers
         self.certificate = certificate
         self.licenseURL = license
         super.init()
     }
 
+    private func makeRequest(url: URL) -> URLRequest {
+        var request = URLRequest(url: url)
+        for (name, value) in headers {
+            request.setValue(value, forHTTPHeaderField: name)
+        }
+        return request
+    }
+
+    private func fetch(_ request: URLRequest, stage: String) async throws -> Data {
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard let http = response as? HTTPURLResponse else {
+            throw URLError(.badServerResponse)
+        }
+        guard (200..<300).contains(http.statusCode), !data.isEmpty else {
+            throw NSError(
+                domain: "dev.khaled.kvideo.fairplay",
+                code: http.statusCode,
+                userInfo: [NSLocalizedDescriptionKey:
+                    "FairPlay \(stage) response invalid (HTTP \(http.statusCode))"]
+            )
+        }
+        return data
+    }
+
     func getContentKeyAsync(requestBytes: Data) async throws -> Data {
-        var request = URLRequest(url: licenseURL)
+        var request = makeRequest(url: licenseURL)
         request.httpMethod = "POST"
         request.setValue(
             "application/octet-stream",
@@ -27,15 +54,16 @@ class DRMLoaderDelegate: NSObject, AVAssetResourceLoaderDelegate {
         )
         request.httpBody = requestBytes
 
-        let (data, _) = try await URLSession.shared.data(for: request)
-        return data
+        return try await fetch(request, stage: "license")
     }
 
     func getCertificateAsync() async throws -> Data {
-        if certificate.hasPrefix("http") {
-            let url = URL(string: certificate)!
-            let (data, _) = try await URLSession.shared.data(from: url)
-            return data
+        let prefix = certificate.prefix(8).lowercased()
+        if prefix.hasPrefix("http://") || prefix == "https://" {
+            guard let url = URL(string: certificate), url.host?.isEmpty == false else {
+                throw URLError(.badURL)
+            }
+            return try await fetch(makeRequest(url: url), stage: "certificate")
         }
 
         guard let data = Data(base64Encoded: certificate) else {

@@ -1,3 +1,8 @@
+## 0.1.3
+
+* Fixed iOS FairPlay streaming to send `Media.headers` with certificate and license requests and reject empty or unsuccessful HTTP responses.
+* Added `autoResize: true` to `enterPiPMode()` and `setAutoEnterPiP()` on Android so the PiP window can follow the video's aspect ratio.
+
 ## 0.1.2
 
 * Fixed Android playback status reporting during transient audio focus loss, such as incoming calls. The player now reports paused while playback is suppressed.

@@ -134,7 +134,8 @@ public class PlayerController: NSObject, FlutterPlatformView,
             {
                 self.drmLoaderDelegate = DRMLoaderDelegate(
                     certificate: certificate,
-                    license: license
+                    license: license,
+                    headers: media.headers ?? [:]
                 )
                 asset.resourceLoader.setDelegate(
                     self.drmLoaderDelegate,
