@@ -59,7 +59,7 @@ public class KVideoPlugin: NSObject, FlutterPlugin, PlayerInstance {
         Self.controllers[id] = nil
     }
     
-    func setAutoEnterPiPMode(value: Bool) throws {}
+    func setAutoEnterPiPMode(value: Bool, autoResize: Bool) throws {}
 }
 
 class PlayerFactory: NSObject, FlutterPlatformViewFactory {

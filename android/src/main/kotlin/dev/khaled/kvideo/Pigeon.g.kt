@@ -702,7 +702,7 @@ interface PlayerInstance {
   fun create(id: String)
   fun dispose(id: String)
   /** Android Only */
-  fun setAutoEnterPiPMode(value: Boolean)
+  fun setAutoEnterPiPMode(value: Boolean, autoResize: Boolean)
 
   companion object {
     /** The codec used by PlayerInstance. */
@@ -755,8 +755,9 @@ interface PlayerInstance {
           channel.setMessageHandler { message, reply ->
             val args = message as List<Any?>
             val valueArg = args[0] as Boolean
+            val autoResizeArg = args[1] as Boolean
             val wrapped: List<Any?> = try {
-              api.setAutoEnterPiPMode(valueArg)
+              api.setAutoEnterPiPMode(valueArg, autoResizeArg)
               listOf(null)
             } catch (exception: Throwable) {
               PigeonPigeonUtils.wrapError(exception)
@@ -783,7 +784,7 @@ interface PlayerControllerApi {
   fun seekForward()
   fun seekBack()
   fun dispose()
-  fun enterPiPMode(aspectRatio: Double)
+  fun enterPiPMode(aspectRatio: Double, autoResize: Boolean)
   fun exitPiPMode()
   fun getProgressSecond(): Long
   fun getTracks(): List<TrackData>
@@ -976,8 +977,9 @@ interface PlayerControllerApi {
           channel.setMessageHandler { message, reply ->
             val args = message as List<Any?>
             val aspectRatioArg = args[0] as Double
+            val autoResizeArg = args[1] as Boolean
             val wrapped: List<Any?> = try {
-              api.enterPiPMode(aspectRatioArg)
+              api.enterPiPMode(aspectRatioArg, autoResizeArg)
               listOf(null)
             } catch (exception: Throwable) {
               PigeonPigeonUtils.wrapError(exception)

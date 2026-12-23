@@ -702,7 +702,7 @@ protocol PlayerInstance {
   func create(id: String) throws
   func dispose(id: String) throws
   /// Android Only
-  func setAutoEnterPiPMode(value: Bool) throws
+  func setAutoEnterPiPMode(value: Bool, autoResize: Bool) throws
 }
 
 /// Generated setup class from Pigeon to handle messages through the `binaryMessenger`.
@@ -747,8 +747,9 @@ class PlayerInstanceSetup {
       setAutoEnterPiPModeChannel.setMessageHandler { message, reply in
         let args = message as! [Any?]
         let valueArg = args[0] as! Bool
+        let autoResizeArg = args[1] as! Bool
         do {
-          try api.setAutoEnterPiPMode(value: valueArg)
+          try api.setAutoEnterPiPMode(value: valueArg, autoResize: autoResizeArg)
           reply(wrapResult(nil))
         } catch {
           reply(wrapError(error))
@@ -772,7 +773,7 @@ protocol PlayerControllerApi {
   func seekForward() throws
   func seekBack() throws
   func dispose() throws
-  func enterPiPMode(aspectRatio: Double) throws
+  func enterPiPMode(aspectRatio: Double, autoResize: Bool) throws
   func exitPiPMode() throws
   func getProgressSecond() throws -> Int64
   func getTracks() throws -> [TrackData]
@@ -934,8 +935,9 @@ class PlayerControllerApiSetup {
       enterPiPModeChannel.setMessageHandler { message, reply in
         let args = message as! [Any?]
         let aspectRatioArg = args[0] as! Double
+        let autoResizeArg = args[1] as! Bool
         do {
-          try api.enterPiPMode(aspectRatio: aspectRatioArg)
+          try api.enterPiPMode(aspectRatio: aspectRatioArg, autoResize: autoResizeArg)
           reply(wrapResult(nil))
         } catch {
           reply(wrapError(error))

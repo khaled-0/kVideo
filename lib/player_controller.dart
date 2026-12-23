@@ -110,8 +110,13 @@ class PlayerController {
   /// Requests native picture-in-picture for the current video.
   ///
   /// Android 8+ uses [aspectRatio] (width / height). iOS uses the video ratio.
+  /// Enable [autoResize] on Android 8+ to follow the video ratio, using
+  /// [aspectRatio] until dimensions are known.
   /// Throws [ArgumentError] outside the inclusive range 1/2.39 to 2.39.
-  Future<void> enterPiPMode({double aspectRatio = 16 / 9}) async {
+  Future<void> enterPiPMode({
+    double aspectRatio = 16 / 9,
+    bool autoResize = false,
+  }) async {
     if (!aspectRatio.isFinite || aspectRatio < 1 / 2.39 || aspectRatio > 2.39) {
       throw ArgumentError.value(
         aspectRatio,
@@ -119,7 +124,7 @@ class PlayerController {
         'Expected 1/2.39 to 2.39',
       );
     }
-    await _api.enterPiPMode(aspectRatio);
+    await _api.enterPiPMode(aspectRatio, autoResize);
   }
 
   /// Requests a return from picture-in-picture to the app.
@@ -175,6 +180,9 @@ class PlayerController {
   Future<void> skipIMAAd() => _api.skipIMAAd();
 
   /// Enables or disables automatic picture-in-picture on Android 12 and later.
-  static void setAutoEnterPiP(bool value) =>
-      _instanceManager.setAutoEnterPiPMode(value);
+  ///
+  /// Set [autoResize] to follow the first playing video's display ratio in
+  /// parent PiP. Pausing playback leaves the window at its current size.
+  static void setAutoEnterPiP(bool value, {bool autoResize = false}) =>
+      _instanceManager.setAutoEnterPiPMode(value, autoResize);
 }

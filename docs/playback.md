@@ -50,6 +50,10 @@ Call `await controller.exitPiPMode()` to request a return to the app on Android 
 
 For manual entry, `await controller.enterPiPMode(aspectRatio: 4 / 3)` requests a width-to-height ratio on Android 8+. The default is `16 / 9`. Non-finite values and ratios outside `1 / 2.39` through `2.39` throw `ArgumentError` on both platforms. iOS uses the video's ratio, and older Android versions use the system default.
 
+On Android 8+, `await controller.enterPiPMode(autoResize: true)` follows the video's display ratio as it changes. The window uses `aspectRatio` until dimensions are available and keeps the last valid ratio during interruptions. Call `enterPiPMode(aspectRatio: 4 / 3)` again to switch back to a fixed ratio without leaving PiP. This option does not affect automatic entry for the host activity or iOS.
+
+> **MIUI 13 (Android 12):** Ratio changes may not take effect until the user touches the PiP window.
+
 ### Android: browse the app while PiP plays
 
 kVideo opens its native `PiPActivity` in a separate Android task. The PiP activity uses the same Media3 player without restarting playback. The Flutter activity stays full size and can show other routes while the PiP window plays video.
@@ -71,6 +75,8 @@ In this mode, the Flutter activity enters PiP. kVideo does not open the dedicate
 1. Set `android:supportsPictureInPicture="true"` on the host Flutter activity.
 2. Call `PlayerController.setAutoEnterPiP(true)` when the playback flow starts.
 3. Call `PlayerController.setAutoEnterPiP(false)` when that flow ends.
+
+Use `PlayerController.setAutoEnterPiP(true, autoResize: true)` to follow the first playing video's display ratio. If no video is playing, the window keeps its size. The flag defaults to `false` and does not control whether the app enters PiP.
 
 This setting applies to the entire app. kVideo reports `PiPMode.parent` when the Flutter activity enters PiP. Close any dialogs that the PiP window does not need. Hide any playback controls that the PiP window does not need.
 

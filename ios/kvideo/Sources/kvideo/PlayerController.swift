@@ -302,7 +302,7 @@ public class PlayerController: NSObject, FlutterPlatformView,
     // MARK: - PiP
     // ---------------------------------------------------------------------
 
-    func enterPiPMode(aspectRatio: Double) throws {
+    func enterPiPMode(aspectRatio: Double, autoResize: Bool) throws {
         guard AVPictureInPictureController.isPictureInPictureSupported() else {
             return print("Picture In Picture is unsupported")
         }

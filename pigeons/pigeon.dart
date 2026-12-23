@@ -27,7 +27,7 @@ abstract class PlayerInstance {
   void dispose(String id);
 
   /// Android Only
-  void setAutoEnterPiPMode(bool value);
+  void setAutoEnterPiPMode(bool value, bool autoResize);
 }
 
 enum PlaybackStatus { playing, paused, finished, error, preparing }
@@ -117,7 +117,7 @@ abstract class PlayerControllerApi {
 
   void dispose();
 
-  void enterPiPMode(double aspectRatio);
+  void enterPiPMode(double aspectRatio, bool autoResize);
 
   void exitPiPMode();
 

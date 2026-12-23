@@ -46,6 +46,8 @@ class KVideoPlugin : FlutterPlugin, ActivityAware, PlayerInstance, DRMInfoApi,
 
     private var activityPluginBinding: ActivityPluginBinding? = null
 
+    private var autoResizeParent = false
+    private var parentRatio: Double? = null
     var isParentInPiPMode = false
     var isServiceBound = false
 
@@ -76,7 +78,7 @@ class KVideoPlugin : FlutterPlugin, ActivityAware, PlayerInstance, DRMInfoApi,
 
     override fun create(id: String) {
         controllers[id]?.dispose()
-        controllers[id] = PlayerController(context, id, binaryMessenger, textureRegistry) {
+        controllers[id] = PlayerController(context, id, binaryMessenger, textureRegistry, ::updateParentPiP) {
             val activity = activityPluginBinding?.activity
             if (Build.VERSION.SDK_INT >= VERSION_CODES.N && activity?.isInPictureInPictureMode == true) {
                 activity.startActivity(Intent(activity, activity.javaClass).apply {
@@ -104,7 +106,9 @@ class KVideoPlugin : FlutterPlugin, ActivityAware, PlayerInstance, DRMInfoApi,
         )
     }
 
-    override fun setAutoEnterPiPMode(value: Boolean) {
+    override fun setAutoEnterPiPMode(value: Boolean, autoResize: Boolean) {
+        autoResizeParent = value && autoResize
+        updateParentPiP()
         activityPluginBinding?.let {
             if (value) {
                 it.addOnUserLeaveHintListener(this)
@@ -140,6 +144,18 @@ class KVideoPlugin : FlutterPlugin, ActivityAware, PlayerInstance, DRMInfoApi,
     }
 
 
+    private fun playingRatio() = controllers.values.firstNotNullOfOrNull { it.playingRatio() }
+
+    private fun updateParentPiP() {
+        if (!autoResizeParent || !isParentInPiPMode || Build.VERSION.SDK_INT < VERSION_CODES.O) return
+        val activity = activityPluginBinding?.activity ?: return
+        if (!activity.isInPictureInPictureMode) return
+        val ratio = playingRatio() ?: return
+        if (ratio.matchesPiP(parentRatio)) return
+        activity.setPictureInPictureParams(PictureInPictureParams.Builder().setAspectRatio(ratio.pipRational()).build())
+        parentRatio = ratio
+    }
+
     override fun onUserLeaveHint() {
         val activity = activityPluginBinding?.activity ?: return
         if (!activity.packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)) return
@@ -148,7 +164,11 @@ class KVideoPlugin : FlutterPlugin, ActivityAware, PlayerInstance, DRMInfoApi,
             @Suppress("DEPRECATION") (activity.enterPictureInPictureMode())
         } else {
             val params = PictureInPictureParams.Builder().setActions(emptyList())
-            activity.enterPictureInPictureMode(params.build())
+            val ratio = if (autoResizeParent) playingRatio() else null
+            // Android retains the last explicit ratio across entries on the same activity.
+            if (ratio != null || parentRatio != null) params.setAspectRatio((ratio ?: 16.0 / 9).pipRational())
+            if (!activity.enterPictureInPictureMode(params.build())) return
+            parentRatio = ratio
         }
 
         if (Build.VERSION.SDK_INT >= VERSION_CODES.Q && !isServiceBound) {

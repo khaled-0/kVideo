@@ -49,6 +49,7 @@ class PlayerController(
     val suffix: String,
     val binaryMessenger: BinaryMessenger,
     val textureRegistry: TextureRegistry,
+    internal val updateParentPiP: () -> Unit,
     private val exitParentPiP: () -> Unit,
 ) : PlayerControllerApi, TextureRegistry.SurfaceProducer.Callback {
     val playerView = PlayerView(context).apply {
@@ -272,6 +273,9 @@ class PlayerController(
     }
 
 
+    internal fun playingRatio(): Double? =
+        if (this::player.isInitialized && player.isPlaying) player.videoSize.pipRatio() else null
+
     fun notifyPiPModeChange(mode: PiPMode) {
         if (!this::player.isInitialized) return
         eventHandler.listener.onPiPModeChange(mode) {}
@@ -283,15 +287,15 @@ class PlayerController(
         if (arrayOf(PiPMode.CLOSED, PiPMode.INACTIVE).contains(mode)) reattachPlayerSurface()
     }
 
-    override fun enterPiPMode(aspectRatio: Double) {
+    override fun enterPiPMode(aspectRatio: Double, autoResize: Boolean) {
         require(aspectRatio in (1.0 / 2.39)..2.39) { "Invalid PiP aspect ratio: $aspectRatio" }
-        if (PiPManager.isPiPActive()) return PiPManager.updatePlayer(suffix, aspectRatio, pipListener)
+        if (PiPManager.isPiPActive()) return PiPManager.updatePlayer(suffix, aspectRatio, autoResize, pipListener)
         val intent = Intent(context, PiPActivity::class.java)
         intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         intent.putExtra("id", suffix)
         context.startActivity(intent)
-        PiPManager.updatePlayer(suffix, aspectRatio, pipListener)
+        PiPManager.updatePlayer(suffix, aspectRatio, autoResize, pipListener)
     }
 
     override fun exitPiPMode() {

@@ -53,6 +53,7 @@ class PlayerEventHandler(
 
     override fun onIsPlayingChanged(isPlaying: Boolean) {
         super.onIsPlayingChanged(isPlaying)
+        playerController.updateParentPiP()
         listener.onPlaybackUpdate(playerController.getPlaybackStatus()) {}
     }
 
@@ -117,6 +118,8 @@ class PlayerEventHandler(
 
     override fun onVideoSizeChanged(videoSize: VideoSize) {
         super.onVideoSizeChanged(videoSize)
+        PiPManager.onVideoSizeChanged(playerController, videoSize)
+        playerController.updateParentPiP()
         listener.onVideoSizeUpdate(
             VideoTextureData(
                 width = (videoSize.width * videoSize.pixelWidthHeightRatio).toLong(),

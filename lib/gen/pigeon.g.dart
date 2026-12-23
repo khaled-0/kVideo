@@ -835,7 +835,7 @@ class PlayerInstance {
   }
 
   /// Android Only
-  Future<void> setAutoEnterPiPMode(bool value) async {
+  Future<void> setAutoEnterPiPMode(bool value, bool autoResize) async {
     final String pigeonVar_channelName =
         'dev.flutter.pigeon.kvideo.PlayerInstance.setAutoEnterPiPMode$pigeonVar_messageChannelSuffix';
     final BasicMessageChannel<Object?> pigeonVar_channel =
@@ -845,7 +845,7 @@ class PlayerInstance {
           binaryMessenger: pigeonVar_binaryMessenger,
         );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[value],
+      <Object?>[value, autoResize],
     );
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
@@ -1142,7 +1142,7 @@ class PlayerControllerApi {
     }
   }
 
-  Future<void> enterPiPMode(double aspectRatio) async {
+  Future<void> enterPiPMode(double aspectRatio, bool autoResize) async {
     final String pigeonVar_channelName =
         'dev.flutter.pigeon.kvideo.PlayerControllerApi.enterPiPMode$pigeonVar_messageChannelSuffix';
     final BasicMessageChannel<Object?> pigeonVar_channel =
@@ -1152,7 +1152,7 @@ class PlayerControllerApi {
           binaryMessenger: pigeonVar_binaryMessenger,
         );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[aspectRatio],
+      <Object?>[aspectRatio, autoResize],
     );
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
